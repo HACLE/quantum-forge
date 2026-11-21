@@ -1,0 +1,12 @@
+Sat Nov 21 06:23:11 WIB 2026 rekam klip 02
+gpu: ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)
+arena-5s: 50 frames (10.000 fps) -> /Users/chandra/AI/Quantum Forge/sim/reels/arena-5s/arena-5s-02-20261121-0623.mp4
+Sat Nov 21 11:23:35 WIB 2026 rekam klip 02
+gpu: ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)
+arena-5s: 50 frames (10.000 fps) -> /Users/chandra/AI/Quantum Forge/sim/reels/arena-5s/arena-5s-02-20261121-1123.mp4
+Sat Nov 21 16:24:00 WIB 2026 rekam klip 03
+gpu: ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)
+arena-5s: 50 frames (10.000 fps) -> /Users/chandra/AI/Quantum Forge/sim/reels/arena-5s/arena-5s-03-20261121-1624.mp4
+Sat Nov 21 21:24:25 WIB 2026 rekam klip 04
+gpu: ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)
+arena-5s: 51 frames (10.200 fps) -> /Users/chandra/AI/Quantum Forge/sim/reels/arena-5s/arena-5s-04-20261121-2124.mp4

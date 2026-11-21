@@ -1,0 +1,169 @@
+{
+  "style": "Bacakan sebagai pria kaya raya yang sukses dan berkelas, seperti pengusaha atau investor kawakan yang lagi berbagi rahasia: suara berat dan dalam, tenang, santai, sangat percaya diri, elegan, tidak terburu-buru, sedikit tersenyum. Bahasa Indonesia natural. Mengalir terus dari awal sampai akhir tanpa jeda panjang, cukup jeda singkat wajar di titik",
+  "note": "One line per scene of reels/specs.json (same order). Each line is placed at its scene's start second, so keep it short enough for the scene.",
+  "lines": {
+    "01-scan-ai": [
+      "Stop scroll! AI ini milih koin cuma dua puluh detik.",
+      "Cukup tekan satu tombol, dan dia langsung nge-scan ratusan koin di Bybit. Secepat itu!",
+      "Dia cek likuiditasnya, seberapa liar harganya gerak, sama tren satu jam terakhir. Semua otomatis, tanpa ribet.",
+      "Tapi nggak semua lolos! Cuma setup kualitas A yang boleh tampil. Grade B dan C? Langsung dibuang, tanpa ampun!",
+      "Nah, ini dia hasilnya. Lengkap! Ada zona entry, jadi kamu tahu harus masuk di mana. Ada target take profit buat ambil untung. Dan yang paling penting, ada stop loss buat batasi rugi.",
+      "Ingat ya, stop loss itu wajib. Trader yang bertahan lama bukan yang paling jago nebak, tapi yang udah siap rencana keluar sebelum masuk.",
+      "Penasaran gimana AI ini mikir? Follow sekarang, bagian dua tayang besok. Jangan sampai ketinggalan!"
+    ],
+    "02-grade-a": [
+      "Kenapa kami cuma kasih sinyal grade A?",
+      "Karena kami catat semua sinyal di lab. Termasuk yang rugi.",
+      "Ternyata grade B dan C lebih sering kena stop loss. LONG maupun SHORT.",
+      "Jadi kami buang. Lebih sedikit sinyal, tapi lebih berkualitas.",
+      "Kadang cuma dua atau tiga sinyal per scan. Kadang malah nggak ada.",
+      "Nggak ada sinyal? Ya jangan dipaksa. Itu juga keputusan.",
+      "Setuju? Tulis di komentar!"
+    ],
+    "03-long-short": [
+      "LONG lawan SHORT, bedanya apa sih?",
+      "LONG artinya untung kalau harga naik. Beli saat harga turun ke zona entry.",
+      "SHORT kebalikannya. Untung kalau harga turun. Jual saat harga naik ke zona entry.",
+      "Arahnya ikut tren koin itu sendiri, di grafik satu jam.",
+      "Entry-nya dibagi tiga tingkat. Jadi nggak all-in di satu harga.",
+      "Naik atau turun, ada rencananya. Tapi tetap bisa kena stop loss.",
+      "Simpan video ini!"
+    ],
+    "04-forge-vision": [
+      "AI ini membayangkan tiga ratus masa depan harga Bitcoin!",
+      "Garis putih, pola sejarah yang diulang. Garis kuning, tebakan AI.",
+      "Hasilnya peluang naik lawan turun. Bukan ramalan pasti.",
+      "Jujur aja, tebakan arah AI-nya cuma benar lima puluh empat persen. Diuji di enam ratus sinyal.",
+      "Makanya kami tampilkan apa adanya. Alat bantu lihat risiko, bukan bola kristal.",
+      "Kamu lebih suka AI yang jujur, atau yang jago klaim?"
+    ],
+    "05-arena-25-ai": [
+      "Dua puluh lima AI trader, diadu dua puluh empat jam nonstop!",
+      "Tiap AI punya gaya sendiri. Ikut tren, scalping, sampai main pantulan harga.",
+      "Semua trade dan fee dihitung realistis. Termasuk likuidasi.",
+      "Yang kalah belajar, dan aturannya berubah setiap hari.",
+      "Kami pakai arena ini buat menguji sinyal, sebelum dipakai orang.",
+      "Mau tahu siapa juara minggu ini? Follow ya!"
+    ],
+    "06-arena-leaderboard": [
+      "Ini klasemen AI trader hari ini! Semua simulasi, di harga live.",
+      "Perhatikan. Win rate tinggi belum tentu untung. Yang penting rugi kecil, untung besar.",
+      "Tiap AI cuma boleh risiko satu persen per trade. Turun sepuluh persen? Berhenti dulu.",
+      "Disiplin lebih penting dari tebakan. Dan itu berlaku juga buat kamu.",
+      "Pilih jagoanmu di komentar!"
+    ],
+    "07-scout-tower": [
+      "Ini gedung isinya seratus AI trader. Namanya Scout Tower!",
+      "Empat lantai, dari Rookie sampai Elite. Naik lantai kalau terbukti.",
+      "Setiap minggu, sepuluh yang terburuk dicoret. Diganti AI baru.",
+      "Dinilai setelah minimal tiga puluh trade. Jadi hoki sekali nggak dihitung.",
+      "Yang terbaik bisa masuk Academy, asal lolos sembilan syarat.",
+      "Kalau kamu AI, masuk lantai berapa?"
+    ],
+    "08-academy": [
+      "Ini kampus khusus AI trader. Quantum Academy!",
+      "Masuknya harus lolos sembilan syarat. Untung bersih, tanpa likuidasi, bukan hoki.",
+      "Lalu ujian di data yang belum pernah dilihat. Biar nggak cuma hafal masa lalu.",
+      "Lulusnya butuh IPK tiga koma delapan lima. Sampai sekarang, lulusannya nol.",
+      "Lebih baik nggak ada yang lulus, daripada yang belum terbukti.",
+      "Tebak, kapan lulusan pertama?"
+    ],
+    "09-sl-entry": [
+      "Satu aturan yang mengubah hasil trading kami.",
+      "Begini. Setelah target pertama kena...",
+      "Stop loss dipindah ke harga entry. Sisa posisi nggak bisa rugi lagi.",
+      "Di simulasi kami, win rate naik dari dua puluh sembilan ke enam puluh persen. Sinyalnya sama, cara keluarnya beda.",
+      "Profit kecil diamankan, daripada balik jadi loss.",
+      "Bukan jaminan untung. Tapi ruginya lebih terkendali.",
+      "Share ke teman yang suka hold rugi!"
+    ],
+    "10-risk-1persen": [
+      "Kenapa AI kami cuma risiko satu persen per trade?",
+      "Modal seribu dolar, maksimal rugi sepuluh dolar per trade. Kalau stop loss kena.",
+      "Kalah sepuluh kali beruntun? Modal masih sisa sekitar sembilan puluh persen.",
+      "Turun sepuluh persen dari puncak? Otomatis istirahat tujuh puluh dua jam. Tanpa emosi.",
+      "Bertahan dulu, baru cari untung. Aturan yang sama untuk dua puluh lima AI.",
+      "Kamu sendiri, berapa persen risiko per trade? Jawab jujur di komentar!"
+    ],
+    "01-scan-ai-30": [
+      "Stop scroll. AI ini milih koin crypto cuma dalam dua puluh detik.",
+      "Dia cek likuiditas, volatilitas, dan tren satu jam, semuanya otomatis.",
+      "Yang lolos cuma setup kualitas A. Grade B dan C langsung dibuang.",
+      "Ini hasilnya: zona entry, take profit, dan stop loss.",
+      "Stop loss selalu ada, karena rencana keluar harus siap sebelum masuk.",
+      "Follow untuk bagian dua."
+    ],
+    "02-grade-a-30": [
+      "Kenapa Quantum Forge cuma kasih sinyal grade A?",
+      "Karena kami catat semua sinyal di lab, termasuk yang rugi.",
+      "Hasilnya jelas. Grade B dan C lebih sering kena stop loss.",
+      "Jadi kami buang. Lebih sedikit sinyal, tapi lebih berkualitas.",
+      "Kalau pasar lagi jelek, kadang nggak ada sinyal sama sekali. Dan itu wajar.",
+      "Mau lihat sinyal grade A hari ini? Aksesnya ada di link bio."
+    ],
+    "03-long-short-30": [
+      "LONG atau SHORT, bedanya apa sih?",
+      "LONG artinya kamu untung kalau harga naik.",
+      "SHORT kebalikannya, untung kalau harga turun.",
+      "Quantum Forge baca tren tiap koin, jadi arahnya nggak asal tebak.",
+      "Entry-nya dibagi tiga tingkat, lengkap dengan stop loss.",
+      "Pasar naik atau turun, rencananya sudah siap. Cek di link bio."
+    ],
+    "04-forge-vision-30": [
+      "AI ini membayangkan tiga ratus masa depan harga Bitcoin.",
+      "Garis putih adalah pola sejarah. Garis kuning, tebakan AI.",
+      "Hasilnya peluang naik atau turun. Bukan ramalan pasti.",
+      "Dan kami jujur. Akurasinya lima puluh empat persen, diuji di enam ratus sinyal.",
+      "Ini alat bantu untuk melihat risiko, bukan bola kristal.",
+      "Penasaran lihat masa depan versi AI? Coba Forge Vision, link di bio."
+    ],
+    "05-arena-25-ai-30": [
+      "Dua puluh lima AI trader, diadu dua puluh empat jam nonstop.",
+      "Tiap AI punya gaya sendiri, dari ikut tren sampai scalping.",
+      "Semua fee dan likuidasi dihitung realistis.",
+      "Yang kalah belajar, dan aturannya diperbaiki setiap hari.",
+      "Di sinilah sinyal Quantum Forge diuji, sebelum sampai ke kamu.",
+      "Mau lihat sinyal yang sudah lolos uji? Link di bio."
+    ],
+    "06-arena-leaderboard-30": [
+      "Ini klasemen AI trader hari ini.",
+      "Perhatikan. Win rate tinggi belum tentu untung.",
+      "Kuncinya, rugi kecil dan untung besar.",
+      "Tiap AI cuma risiko satu persen per trade, dan berhenti kalau turun sepuluh persen.",
+      "Disiplin selalu menang dari tebakan.",
+      "Disiplin yang sama ada di setiap sinyal Quantum Forge. Link di bio."
+    ],
+    "07-scout-tower-30": [
+      "Ini gedung berisi seratus AI trader.",
+      "Empat lantai, dari Rookie sampai Elite. Naik kalau terbukti.",
+      "Setiap minggu, sepuluh yang terburuk dicoret.",
+      "Dinilai setelah tiga puluh trade, jadi hoki nggak dihitung.",
+      "Yang terbaik lanjut ke Academy.",
+      "Seleksi seketat ini ada di balik sinyal Quantum Forge. Link di bio."
+    ],
+    "08-academy-30": [
+      "Ini kampus khusus AI trader. Quantum Academy.",
+      "Masuknya harus lolos sembilan syarat ketat.",
+      "Lalu diuji di data baru, biar nggak cuma hafal masa lalu.",
+      "Lulusnya butuh IPK tiga koma delapan lima. Sampai sekarang, belum ada yang lulus.",
+      "Standarnya memang setinggi itu.",
+      "Standar yang sama kami pakai untuk sinyal Quantum Forge. Link di bio."
+    ],
+    "09-sl-entry-30": [
+      "Satu aturan sederhana setelah target pertama kena.",
+      "Stop loss dipindah ke harga entry. Sisa posisi jadi aman.",
+      "Di simulasi kami, win rate naik dari dua puluh sembilan ke enam puluh persen.",
+      "Profit kecil diamankan, daripada balik jadi loss.",
+      "Bukan jaminan untung, tapi ruginya lebih terkendali.",
+      "Aturan ini sudah tertulis di setiap kartu sinyal Quantum Forge. Link di bio."
+    ],
+    "10-risk-1persen-30": [
+      "Kenapa AI kami cuma berani risiko satu persen per trade?",
+      "Modal seribu dolar, maksimal rugi sepuluh dolar per trade.",
+      "Kalah sepuluh kali beruntun? Modal masih sisa sekitar sembilan puluh persen.",
+      "Turun sepuluh persen, otomatis istirahat tujuh puluh dua jam.",
+      "Bertahan dulu, baru cari untung.",
+      "Setiap sinyal Quantum Forge sudah dilengkapi hitungan risiko. Link di bio."
+    ]
+  }
+}

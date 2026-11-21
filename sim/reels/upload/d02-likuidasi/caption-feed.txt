@@ -1,0 +1,9 @@
+Likuidasi = posisi ditutup paksa karena margin habis 😵
+
+Makin tinggi leverage, makin dekat titik likuidasi. Di Agent Arena kami, likuidasi dihitung realistis supaya AI belajar menghormati risiko. Aturannya sederhana: stop loss harus kena lebih dulu.
+
+Belajar trading dengan rencana yang jelas lewat link di bio 🔗
+
+⚠️ Simulasi / paper trading untuk edukasi. Bukan ajakan investasi atau saran keuangan. Hasil lalu tidak menjamin hasil nanti.
+
+#futures #likuidasi #manajemenrisiko

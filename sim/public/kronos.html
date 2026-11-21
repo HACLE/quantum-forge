@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png?v=2"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>Quantum Forge · Forge Vision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#1b1f27;--panel:rgba(20,24,31,.86);--line:rgba(255,255,255,.08);--tx:#e9edf3;--dim:rgba(233,237,243,.55);--y:#f2e14c;--red:#ff5a4f;--grn:#3ddc84;--cy:#4cc9f0;--org:#ff8a3d;--blu:#4f9cff;--mono:"JetBrains Mono",ui-monospace,monospace}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:var(--mono);overflow:hidden}
+  #app{overflow:hidden;display:grid;grid-template-rows:26px 1fr 210px 22px;height:100vh}
+  .bar{display:flex;align-items:center;gap:10px;padding:0 10px;font-size:10px;color:var(--dim);border-bottom:1px solid var(--line);background:#14171d}
+  .dots i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+  .bar .r{margin-left:auto}
+  #stage{position:relative;overflow:hidden}
+  #gl{position:absolute;inset:0}
+  .hud{position:absolute;pointer-events:none;z-index:3}
+  #tl{left:14px;top:12px}
+  #tl .pair{font-size:11px;color:var(--dim)}
+  #tl .clock{font-size:46px;font-weight:800;letter-spacing:1px;line-height:1.05;text-shadow:0 0 18px rgba(255,255,255,.15)}
+  #tl .cap{font-size:13px;font-weight:800;color:var(--y);min-height:18px;transition:color .3s}
+  #tr{right:14px;top:10px;width:300px;background:rgba(10,12,16,.72);border:1px solid var(--line);padding:9px 11px;font-size:10px;backdrop-filter:blur(6px)}
+  #tr .h{display:flex;justify-content:space-between;color:var(--dim)}
+  #tr .meter{height:7px;background:#2a2f38;margin:5px 0 7px;position:relative}
+  #tr .meter i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#fff,var(--y))}
+  #tr .edge{font-size:19px;font-weight:800;color:var(--y)}
+  #tr .sub{color:var(--dim);margin-top:2px;line-height:1.5}
+  #prob{right:14px;top:50%;transform:translateY(-50%);text-align:right;font-size:10px;color:var(--dim)}
+  #prob b{display:block;font-size:18px;color:var(--tx)} #prob .dn b{color:var(--y)}
+  #ctrl{left:14px;bottom:12px;pointer-events:auto;display:flex;flex-direction:column;gap:6px;max-width:560px}
+  .row{display:flex;gap:5px;flex-wrap:wrap}
+  .b{pointer-events:auto;background:rgba(10,12,16,.75);border:1px solid var(--line);color:var(--dim);font:600 10px var(--mono);padding:5px 9px;cursor:pointer;letter-spacing:.5px}
+  .b:hover{color:var(--tx);border-color:rgba(255,255,255,.3)}
+  .b.on{background:var(--y);color:#111;border-color:var(--y)}
+  .b.s{color:var(--red)} .b.l{color:var(--grn)} .b.on.s,.b.on.l{color:#111}
+  #det{right:14px;bottom:12px;width:300px;background:rgba(10,12,16,.9);border:1px solid var(--y);padding:10px 12px;font-size:10.5px;display:none;pointer-events:auto;box-shadow:0 0 30px rgba(242,225,76,.15)}
+  #det h4{margin:0 0 6px;font-size:12px;color:var(--y);display:flex;justify-content:space-between}
+  #det h4 span{cursor:pointer;color:var(--dim)}
+  #det .kv{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+  #det .kv b{color:var(--tx)}
+  #tip{position:absolute;z-index:4;pointer-events:none;background:#0b0d11;border:1px solid rgba(255,255,255,.2);padding:4px 7px;font-size:10px;display:none;white-space:nowrap}
+  #load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:5;background:rgba(27,31,39,.85);font-size:12px;color:var(--dim)}
+  #load .ring{width:54px;height:54px;border-radius:50%;border:3px solid rgba(242,225,76,.15);border-top-color:var(--y);animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .lbl{font:600 10px var(--mono);color:var(--tx);text-shadow:0 1px 3px #000;white-space:nowrap;pointer-events:none}
+  .lbl.now{font-size:13px;font-weight:800} .lbl.now small{display:block;font-size:9px;color:var(--dim);font-weight:400}
+  .lbl.ax{color:var(--dim);font-size:9px} .lbl.stop{color:var(--red)} .lbl.tgt{color:var(--grn)} .lbl.pc{font-size:9px;background:rgba(0,0,0,.55);padding:1px 4px}
+  #ticker{display:flex;align-items:center;gap:12px;font-size:10px;color:var(--dim);padding:0 10px;border-top:1px solid var(--line);background:#14171d;height:20px;white-space:nowrap;overflow:hidden}
+  #ticker .sig{margin-left:auto;color:var(--y);font-weight:800}
+  #bottom{display:grid;grid-template-columns:1fr 1fr 1.15fr;border-top:1px solid var(--line)}
+  .pn{border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0;background:#171a21}
+  .pn .ph{display:flex;justify-content:space-between;font-size:9.5px;color:var(--dim);padding:4px 8px;border-bottom:1px solid var(--line)}
+  .pn .ph b{color:var(--tx)}
+  .pn{position:relative;overflow:hidden}.pn canvas{position:absolute;left:0;top:21px;width:100%;height:calc(100% - 21px);display:block}
+  #log{flex:1;overflow:hidden;font-size:10px;padding:4px 8px;line-height:1.45}
+  #log .t{color:var(--y)} #log .s{color:var(--red)} #log .o{color:var(--dim)} #log .k{color:var(--cy)}
+  #prompt{font-size:10px;padding:4px 8px;border-top:1px solid var(--line);color:var(--dim)}
+  #prompt i{display:inline-block;width:7px;height:11px;background:var(--tx);vertical-align:middle;animation:bl 1s steps(1) infinite}
+  @keyframes bl{50%{opacity:0}}
+  .foot{display:flex;align-items:center;gap:8px;font-size:9.5px;color:var(--dim);padding:0 10px;border-top:1px solid var(--line);background:#14171d}
+  .paper{border:1px solid var(--tx);color:var(--tx);padding:0 5px;font-weight:800}
+  @media(max-width:860px){#app{grid-template-rows:26px 1fr 170px 22px}#bottom{grid-template-columns:1fr 1fr}#bottom .pn:last-child{display:none}#tr{width:220px}#tl .clock{font-size:32px}#det{left:14px;right:14px;width:auto;bottom:90px}}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app">
+  <div class="bar"><span class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span><b style="color:var(--tx)">DESK · <span id="b-pair">BTC 1H</span></b><span>FORGE VISION 3D · drag = putar · scroll = zoom · klik garis / candle = detail</span><span class="r" id="utc">--:--:-- UTC</span><a href="/lab" class="b" style="text-decoration:none">← LAB</a></div>
+  <div id="stage">
+    <div id="gl"></div>
+    <div class="hud" id="tl"><div class="pair" id="pair">BTC 1H · --:-- - --:--</div><div class="clock" id="clock">T-00:00</div><div class="cap" id="cap">READING 1H CANDLES</div></div>
+    <div class="hud" id="tr">
+      <div class="h"><span id="tr-lean">— · REPLAY vs KRONOS</span><span id="tr-rp">replay —</span></div>
+      <div class="meter"><i id="tr-m" style="width:50%"></i></div>
+      <div class="h"><span class="edge" id="tr-edge">EDGE —</span><span id="tr-ai">kronos —</span></div>
+      <div class="sub" id="tr-sub">—</div>
+    </div>
+    <div class="hud" id="prob"><div>P(up)<b id="p-up">—</b></div><div class="dn" style="margin-top:46px">P(down)<b id="p-dn">—</b></div></div>
+    <div class="hud" id="ctrl">
+      <div class="row" id="coins"></div>
+      <div class="row" id="modes">
+        <button class="b on" data-m="lean">LEAN</button><button class="b" data-m="ai">KRONOS AI</button><button class="b" data-m="replay">REPLAY</button><button class="b" data-m="stop">STOP FIRST</button><button class="b" data-m="target">TARGET FIRST</button><button class="b" data-m="rainbow">WHERE IT CAN GO</button>
+      </div>
+      <div class="row"><button class="b" id="v3d">VIEW 3D</button><button class="b" id="v2d">VIEW 2D</button><button class="b on" id="tour">AUTO TOUR</button><button class="b" id="replay">▶ REPLAY</button></div>
+    </div>
+    <div id="det"></div>
+    <div id="tip"></div>
+    <div id="load"><div class="ring"></div><div id="load-t">Menyiapkan desk…</div></div>
+  </div>
+  <div style="display:grid;grid-template-rows:20px 1fr;min-height:0;overflow:hidden">
+    <div id="ticker"><span id="tk">kronos › —</span><span class="sig" id="tk-sig">WATCH</span></div>
+    <div id="bottom">
+      <div class="pn"><div class="ph"><span><b>01 HEAT MAP</b> · harga × volume</span><span id="hm-n">—</span></div><canvas id="hm"></canvas></div>
+      <div class="pn"><div class="ph"><span><b>02 FLOW</b> · +buy / -sell per jam</span><span id="fl-n">7d</span></div><canvas id="fl"></canvas></div>
+      <div class="pn"><div class="ph"><span><b style="color:var(--red)">●</b> <b>FORGE VISION LOG</b></span><span>paths · SIM</span></div><div id="log"></div><div id="prompt">› place the order <i></i></div></div>
+    </div>
+  </div>
+  <div class="foot"><span id="f-pair">BTC/USDT · 1h · Bybit</span><span>BUKAN PREDIKSI · Kronos-small (MIT) + 1.000 replay dari 30 hari terakhir</span><span style="margin-left:auto">QUANTUM FORGE LAB</span></div>
+</div>
+<script type="module" src="/forge-vision.js"></script>
+</body>
+</html>

@@ -1,0 +1,840 @@
+[
+ {
+  "id": "01-scan-ai",
+  "qf": true,
+  "url": "http://localhost:8799/",
+  "wait": 7,
+  "setup": "(()=>{for(const e of document.querySelectorAll('*'))if(e.children.length===0&&/QF-REELS-TEST/.test(e.textContent))e.textContent=e.textContent.replace('QF-REELS-TEST','••••••');})()",
+  "scenes": [
+   {
+    "at": 0,
+    "h": "Gimana AI milih koin crypto dalam 20 detik?",
+    "sub": "Rekaman layar asli · data pasar live"
+   },
+   {
+    "at": 3,
+    "h": "1 tombol: scan ratusan koin Bybit",
+    "sub": "",
+    "js": "document.getElementById('btn-scan').scrollIntoView({block:'center'});document.getElementById('btn-scan').click()"
+   },
+   {
+    "at": 9,
+    "h": "Likuiditas, volatilitas, tren 1 jam…",
+    "sub": "semua dihitung otomatis"
+   },
+   {
+    "at": 17,
+    "h": "Yang lolos cuma setup kualitas A",
+    "sub": "B dan C dibuang"
+   },
+   {
+    "at": 26,
+    "h": "Ini hasilnya 👇",
+    "sub": "entry · take profit · stop loss",
+    "js": "(()=>{let n=0;const iv=setInterval(()=>{scrollBy(0,3);if(++n>900)clearInterval(iv)},33)})()"
+   },
+   {
+    "at": 40,
+    "h": "Stop loss SELALU ada",
+    "sub": "rencana keluar sebelum masuk"
+   },
+   {
+    "at": 52,
+    "h": "Mau lihat cara kerjanya lebih dalam?",
+    "sub": "Follow · bagian 2 besok"
+   }
+  ]
+ },
+ {
+  "id": "01-scan-ai-30",
+  "qf": true,
+  "url": "http://localhost:8799/",
+  "wait": 7,
+  "setup": "(()=>{for(const e of document.querySelectorAll('*'))if(e.children.length===0&&/QF-REELS-TEST/.test(e.textContent))e.textContent=e.textContent.replace('QF-REELS-TEST','••••••');})()",
+  "scenes": [
+   {
+    "at": 0,
+    "h": "AI milih koin crypto dalam 20 detik",
+    "sub": "Rekaman layar asli · data pasar live",
+    "js": "setTimeout(()=>{document.getElementById('btn-scan').scrollIntoView({block:'center'});document.getElementById('btn-scan').click()},1800)"
+   },
+   {
+    "at": 5.94,
+    "h": "Likuiditas, volatilitas, tren 1 jam…",
+    "sub": "semua dihitung otomatis"
+   },
+   {
+    "at": 12.43,
+    "h": "Yang lolos cuma setup kualitas A",
+    "sub": "B dan C dibuang"
+   },
+   {
+    "at": 18.39,
+    "h": "Ini hasilnya 👇",
+    "sub": "entry · take profit · stop loss",
+    "js": "(()=>{let n=0;const iv=setInterval(()=>{scrollBy(0,3);if(++n>900)clearInterval(iv)},33)})()"
+   },
+   {
+    "at": 22.34,
+    "h": "Stop loss SELALU ada",
+    "sub": "rencana keluar sebelum masuk"
+   },
+   {
+    "at": 28.9,
+    "h": "Follow untuk bagian 2 👀",
+    "sub": ""
+   }
+  ],
+  "dur": 33,
+  "flow": true
+ },
+ {
+  "id": "02-grade-a",
+  "qf": true,
+  "url": "http://localhost:8799/",
+  "wait": 7,
+  "setup": "(()=>{for(const e of document.querySelectorAll('*'))if(e.children.length===0&&/QF-REELS-TEST/.test(e.textContent))e.textContent=e.textContent.replace('QF-REELS-TEST','••••••');document.getElementById('btn-scan').scrollIntoView({block:'center'});document.getElementById('btn-scan').click()})()",
+  "setupWait": 22,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "Kenapa kami cuma kasih sinyal grade A?",
+    "sub": "",
+    "js": "(()=>{let n=0;const iv=setInterval(()=>{scrollBy(0,2);if(++n>1700)clearInterval(iv)},33)})()"
+   },
+   {
+    "at": 6,
+    "h": "Kami catat SEMUA sinyal di lab",
+    "sub": "termasuk yang rugi"
+   },
+   {
+    "at": 14,
+    "h": "Grade B & C ternyata lebih sering rugi",
+    "sub": "di LONG maupun SHORT"
+   },
+   {
+    "at": 24,
+    "h": "Jadi kami buang",
+    "sub": "lebih sedikit sinyal, lebih berkualitas"
+   },
+   {
+    "at": 34,
+    "h": "Kadang cuma 2–3 sinyal per scan",
+    "sub": "atau malah tidak ada"
+   },
+   {
+    "at": 44,
+    "h": "Tidak ada sinyal = jangan dipaksa",
+    "sub": "itu juga keputusan"
+   },
+   {
+    "at": 53,
+    "h": "Setuju? Tulis di komentar 👇",
+    "sub": ""
+   }
+  ]
+ },
+ {
+  "id": "03-long-short",
+  "qf": true,
+  "url": "http://localhost:8799/",
+  "wait": 7,
+  "setup": "(()=>{for(const e of document.querySelectorAll('*'))if(e.children.length===0&&/QF-REELS-TEST/.test(e.textContent))e.textContent=e.textContent.replace('QF-REELS-TEST','••••••');document.getElementById('btn-scan').scrollIntoView({block:'center'});document.getElementById('btn-scan').click()})()",
+  "setupWait": 22,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "LONG vs SHORT, bedanya apa?",
+    "sub": "penjelasan 1 menit",
+    "js": "(()=>{let n=0;const iv=setInterval(()=>{scrollBy(0,2);if(++n>1700)clearInterval(iv)},33)})()"
+   },
+   {
+    "at": 6,
+    "h": "LONG = untung kalau harga NAIK",
+    "sub": "beli saat harga turun ke zona entry"
+   },
+   {
+    "at": 16,
+    "h": "SHORT = untung kalau harga TURUN",
+    "sub": "jual saat harga naik ke zona entry"
+   },
+   {
+    "at": 26,
+    "h": "Arahnya ikut tren koin itu sendiri",
+    "sub": "EMA25 vs EMA99 di grafik 1 jam"
+   },
+   {
+    "at": 36,
+    "h": "Entry dibagi 3 tingkat",
+    "sub": "tidak all-in di satu harga"
+   },
+   {
+    "at": 46,
+    "h": "Pasar naik atau turun, ada rencananya",
+    "sub": "tapi tetap bisa kena stop loss"
+   },
+   {
+    "at": 54,
+    "h": "Simpan video ini 🔖",
+    "sub": ""
+   }
+  ]
+ },
+ {
+  "id": "04-forge-vision",
+  "qf": true,
+  "url": "http://localhost:8799/",
+  "wait": 7,
+  "setup": "(()=>{for(const e of document.querySelectorAll('*'))if(e.children.length===0&&/QF-REELS-TEST/.test(e.textContent))e.textContent=e.textContent.replace('QF-REELS-TEST','••••••');qfTab('fv');setTimeout(()=>document.getElementById('tab-fv').scrollIntoView({block:'start'}),800);})()",
+  "setupWait": 45,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "AI ini membayangkan 300 masa depan harga BTC",
+    "sub": "FORGE VISION · beta"
+   },
+   {
+    "at": 8,
+    "h": "Garis putih = pola sejarah diulang",
+    "sub": "garis kuning = tebakan model AI"
+   },
+   {
+    "at": 18,
+    "h": "Hasilnya: peluang naik vs turun",
+    "sub": "bukan ramalan pasti"
+   },
+   {
+    "at": 28,
+    "h": "Jujur: AI-nya cuma benar 54%",
+    "sub": "kami uji di 600 sinyal"
+   },
+   {
+    "at": 38,
+    "h": "Makanya kami tampilkan apa adanya",
+    "sub": "alat bantu lihat risiko, bukan bola kristal"
+   },
+   {
+    "at": 50,
+    "h": "Lebih suka AI yang jujur atau yang jago klaim?",
+    "sub": "jawab di komentar"
+   }
+  ]
+ },
+ {
+  "id": "05-arena-25-ai",
+  "url": "http://127.0.0.1:8787/",
+  "wait": 12,
+  "setup": "document.getElementById('btn-present').click()",
+  "setupWait": 3,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "25 AI trader diadu 24 jam nonstop",
+    "sub": "harga live Bybit · uang simulasi"
+   },
+   {
+    "at": 8,
+    "h": "Tiap AI punya gaya sendiri",
+    "sub": "trend, scalping, mean reversion…"
+   },
+   {
+    "at": 18,
+    "h": "Semua trade & fee dihitung realistis",
+    "sub": "termasuk likuidasi"
+   },
+   {
+    "at": 28,
+    "h": "Yang kalah belajar, aturannya berubah",
+    "sub": "setiap hari"
+   },
+   {
+    "at": 38,
+    "h": "Kami pakai ini untuk menguji sinyal",
+    "sub": "sebelum dipakai orang"
+   },
+   {
+    "at": 50,
+    "h": "Mau lihat siapa yang juara minggu ini?",
+    "sub": "follow untuk update"
+   }
+  ],
+  "dsf": 2
+ },
+ {
+  "id": "06-arena-leaderboard",
+  "url": "http://127.0.0.1:8787/",
+  "wait": 12,
+  "setup": "document.getElementById('btn-present').click();setTimeout(()=>{const b=[...document.querySelectorAll('button')].find(b=>/LEADERBOARD/i.test(b.textContent));b&&b.click()},1500)",
+  "setupWait": 20,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "Klasemen AI trader hari ini 🏆",
+    "sub": "simulasi di harga live"
+   },
+   {
+    "at": 10,
+    "h": "Perhatikan: win rate tinggi ≠ pasti untung",
+    "sub": "yang penting rugi kecil, untung besar"
+   },
+   {
+    "at": 22,
+    "h": "Tiap AI cuma risiko maks 1% per trade",
+    "sub": "dan berhenti kalau turun 10%"
+   },
+   {
+    "at": 34,
+    "h": "Disiplin > tebakan",
+    "sub": "berlaku juga buat kamu"
+   },
+   {
+    "at": 46,
+    "h": "Pilih jagoanmu di komentar 👇",
+    "sub": ""
+   }
+  ],
+  "dsf": 2
+ },
+ {
+  "id": "07-scout-tower",
+  "url": "http://127.0.0.1:8787/scout",
+  "wait": 12,
+  "setup": "document.getElementById('btn-tour').click()",
+  "setupWait": 2,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "Gedung berisi 100 AI trader",
+    "sub": "Scout Tower · simulasi"
+   },
+   {
+    "at": 9,
+    "h": "4 lantai: Rookie → Elite",
+    "sub": "naik lantai kalau terbukti"
+   },
+   {
+    "at": 19,
+    "h": "Tiap minggu 10 terburuk dicoret",
+    "sub": "diganti AI baru"
+   },
+   {
+    "at": 29,
+    "h": "Dinilai setelah minimal 30 trade",
+    "sub": "hoki sekali tidak dihitung"
+   },
+   {
+    "at": 40,
+    "h": "Yang terbaik bisa masuk Academy",
+    "sub": "kalau lolos 9 syarat"
+   },
+   {
+    "at": 51,
+    "h": "Kamu bakal masuk lantai berapa? 😄",
+    "sub": ""
+   }
+  ],
+  "dsf": 2
+ },
+ {
+  "id": "08-academy",
+  "url": "http://127.0.0.1:8787/academy",
+  "wait": 12,
+  "setup": "document.getElementById('btn-tour').click();setTimeout(()=>document.querySelector('canvas').scrollIntoView({block:'center'}),500)",
+  "setupWait": 2,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "Kampus khusus AI trader 🎓",
+    "sub": "Quantum Academy · simulasi"
+   },
+   {
+    "at": 9,
+    "h": "Masuk harus lolos 9 syarat ketat",
+    "sub": "untung bersih, tanpa likuidasi, bukan hoki"
+   },
+   {
+    "at": 21,
+    "h": "Lalu ujian di data yang belum pernah dilihat",
+    "sub": "biar tidak cuma hafal masa lalu"
+   },
+   {
+    "at": 33,
+    "h": "Lulus butuh IPK 3,85",
+    "sub": "sampai sekarang: 0 lulusan"
+   },
+   {
+    "at": 44,
+    "h": "Lebih baik tidak ada yang lulus",
+    "sub": "daripada meluluskan yang belum terbukti"
+   },
+   {
+    "at": 53,
+    "h": "Tebak: kapan lulusan pertama?",
+    "sub": ""
+   }
+  ],
+  "dsf": 2
+ },
+ {
+  "id": "09-sl-entry",
+  "qf": true,
+  "url": "http://localhost:8799/",
+  "wait": 7,
+  "setup": "(()=>{for(const e of document.querySelectorAll('*'))if(e.children.length===0&&/QF-REELS-TEST/.test(e.textContent))e.textContent=e.textContent.replace('QF-REELS-TEST','••••••');document.getElementById('btn-scan').scrollIntoView({block:'center'});document.getElementById('btn-scan').click()})()",
+  "setupWait": 22,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "1 aturan yang mengubah hasil trading kami",
+    "sub": "",
+    "js": "(()=>{let n=0;const iv=setInterval(()=>{scrollBy(0,2);if(++n>1700)clearInterval(iv)},33)})()"
+   },
+   {
+    "at": 7,
+    "h": "Setelah target pertama (TP1) kena…",
+    "sub": ""
+   },
+   {
+    "at": 14,
+    "h": "Stop loss pindah ke harga entry",
+    "sub": "sisa posisi tidak bisa rugi lagi"
+   },
+   {
+    "at": 24,
+    "h": "Di lab: win rate naik 29% → 60%",
+    "sub": "sinyal sama, cara keluar beda (simulasi)"
+   },
+   {
+    "at": 36,
+    "h": "Profit kecil diamankan",
+    "sub": "daripada balik jadi loss"
+   },
+   {
+    "at": 46,
+    "h": "Bukan jaminan untung",
+    "sub": "tapi kerugian jadi lebih terkendali"
+   },
+   {
+    "at": 54,
+    "h": "Share ke teman yang suka hold rugi 😅",
+    "sub": ""
+   }
+  ]
+ },
+ {
+  "id": "10-risk-1persen",
+  "url": "http://127.0.0.1:8787/",
+  "wait": 12,
+  "setup": "document.getElementById('btn-present').click()",
+  "setupWait": 3,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "Kenapa AI kami cuma risiko 1% per trade?",
+    "sub": ""
+   },
+   {
+    "at": 7,
+    "h": "Modal $1.000 → maks rugi $10 per trade",
+    "sub": "kalau stop loss kena"
+   },
+   {
+    "at": 17,
+    "h": "Kalah 10x beruntun? Masih sisa ±90%",
+    "sub": "masih bisa main besok"
+   },
+   {
+    "at": 28,
+    "h": "Turun 10% dari puncak → istirahat 72 jam",
+    "sub": "otomatis, tanpa emosi"
+   },
+   {
+    "at": 39,
+    "h": "Bertahan dulu, baru cari untung",
+    "sub": "aturan yang sama untuk 25 AI"
+   },
+   {
+    "at": 51,
+    "h": "Berapa % risiko kamu per trade?",
+    "sub": "jawab jujur di komentar 👇"
+   }
+  ],
+  "dsf": 2
+ },
+ {
+  "id": "02-grade-a-30",
+  "qf": true,
+  "url": "http://localhost:8799/",
+  "wait": 7,
+  "setup": "(()=>{for(const e of document.querySelectorAll('*'))if(e.children.length===0&&/QF-REELS-TEST/.test(e.textContent))e.textContent=e.textContent.replace('QF-REELS-TEST','••••••');document.getElementById('btn-scan').scrollIntoView({block:'center'});document.getElementById('btn-scan').click()})()",
+  "setupWait": 22,
+  "dur": 33,
+  "flow": true,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "Kenapa cuma grade A?",
+    "sub": "",
+    "js": "(()=>{let n=0;const iv=setInterval(()=>{scrollBy(0,3);if(++n>1000)clearInterval(iv)},33)})()"
+   },
+   {
+    "at": 4.12,
+    "h": "Semua sinyal dicatat",
+    "sub": "termasuk yang rugi"
+   },
+   {
+    "at": 9.08,
+    "h": "Grade B & C lebih sering rugi",
+    "sub": "di LONG maupun SHORT"
+   },
+   {
+    "at": 14.2,
+    "h": "Jadi kami buang",
+    "sub": "sedikit tapi berkualitas"
+   },
+   {
+    "at": 19.14,
+    "h": "Tidak ada setup bagus?",
+    "sub": "jangan dipaksa"
+   },
+   {
+    "at": 26.48,
+    "h": "Lihat sinyal grade A hari ini",
+    "sub": "link di bio"
+   }
+  ]
+ },
+ {
+  "id": "03-long-short-30",
+  "qf": true,
+  "url": "http://localhost:8799/",
+  "wait": 7,
+  "setup": "(()=>{for(const e of document.querySelectorAll('*'))if(e.children.length===0&&/QF-REELS-TEST/.test(e.textContent))e.textContent=e.textContent.replace('QF-REELS-TEST','••••••');document.getElementById('btn-scan').scrollIntoView({block:'center'});document.getElementById('btn-scan').click()})()",
+  "setupWait": 22,
+  "dur": 27,
+  "flow": true,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "LONG vs SHORT?",
+    "sub": "penjelasan 30 detik",
+    "js": "(()=>{let n=0;const iv=setInterval(()=>{scrollBy(0,3);if(++n>1000)clearInterval(iv)},33)})()"
+   },
+   {
+    "at": 3.41,
+    "h": "LONG = untung kalau harga NAIK",
+    "sub": ""
+   },
+   {
+    "at": 6.6,
+    "h": "SHORT = untung kalau harga TURUN",
+    "sub": ""
+   },
+   {
+    "at": 10.8,
+    "h": "Arah ikut tren koin itu sendiri",
+    "sub": "EMA25 vs EMA99 · grafik 1 jam"
+   },
+   {
+    "at": 15.87,
+    "h": "Entry dibagi 3 tingkat",
+    "sub": "tidak all-in di satu harga"
+   },
+   {
+    "at": 20.41,
+    "h": "Naik atau turun, ada rencananya",
+    "sub": "link di bio"
+   }
+  ]
+ },
+ {
+  "id": "04-forge-vision-30",
+  "qf": true,
+  "url": "http://localhost:8799/",
+  "wait": 7,
+  "setup": "(()=>{for(const e of document.querySelectorAll('*'))if(e.children.length===0&&/QF-REELS-TEST/.test(e.textContent))e.textContent=e.textContent.replace('QF-REELS-TEST','••••••');qfTab('fv');setTimeout(()=>document.getElementById('tab-fv').scrollIntoView({block:'start'}),800);})()",
+  "setupWait": 45,
+  "dur": 34,
+  "flow": true,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "AI membayangkan 300 masa depan BTC",
+    "sub": "FORGE VISION · beta"
+   },
+   {
+    "at": 5.04,
+    "h": "Putih = pola sejarah",
+    "sub": "kuning = tebakan AI"
+   },
+   {
+    "at": 10.76,
+    "h": "Peluang naik vs turun",
+    "sub": "bukan ramalan pasti"
+   },
+   {
+    "at": 14.43,
+    "h": "Jujur: AI benar 54%",
+    "sub": "diuji di 600 sinyal"
+   },
+   {
+    "at": 21.59,
+    "h": "Alat bantu lihat risiko",
+    "sub": "bukan bola kristal"
+   },
+   {
+    "at": 26.31,
+    "h": "Coba Forge Vision",
+    "sub": "link di bio"
+   }
+  ]
+ },
+ {
+  "id": "05-arena-25-ai-30",
+  "url": "http://127.0.0.1:8787/",
+  "wait": 12,
+  "setup": "document.getElementById('btn-present').click()",
+  "setupWait": 3,
+  "dur": 31,
+  "flow": true,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "25 AI trader diadu 24 jam",
+    "sub": "harga live · uang simulasi"
+   },
+   {
+    "at": 5.29,
+    "h": "Tiap AI punya gaya sendiri",
+    "sub": "trend · scalping · reversal"
+   },
+   {
+    "at": 10.4,
+    "h": "Fee & likuidasi dihitung realistis",
+    "sub": ""
+   },
+   {
+    "at": 14.33,
+    "h": "Yang kalah belajar",
+    "sub": "aturan berubah tiap hari"
+   },
+   {
+    "at": 18.73,
+    "h": "Sinyal diuji di sini dulu",
+    "sub": "sebelum sampai ke kamu"
+   },
+   {
+    "at": 25.27,
+    "h": "Lihat sinyal yang lolos uji",
+    "sub": "link di bio"
+   }
+  ]
+ },
+ {
+  "id": "06-arena-leaderboard-30",
+  "url": "http://127.0.0.1:8787/",
+  "wait": 12,
+  "setup": "document.getElementById('btn-present').click();setTimeout(()=>{const b=[...document.querySelectorAll('button')].find(b=>/LEADERBOARD/i.test(b.textContent));b&&b.click()},1500)",
+  "setupWait": 20,
+  "dur": 30,
+  "flow": true,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "Klasemen AI trader hari ini 🏆",
+    "sub": "simulasi · harga live"
+   },
+   {
+    "at": 3.6,
+    "h": "Win rate tinggi ≠ pasti untung",
+    "sub": ""
+   },
+   {
+    "at": 7.74,
+    "h": "Rugi kecil, untung besar",
+    "sub": "itu kuncinya"
+   },
+   {
+    "at": 10.6,
+    "h": "Risiko maks 1% per trade",
+    "sub": "turun 10% → berhenti"
+   },
+   {
+    "at": 18.02,
+    "h": "Disiplin > tebakan",
+    "sub": ""
+   },
+   {
+    "at": 21.34,
+    "h": "Disiplin yang sama ada di sinyal QF",
+    "sub": "link di bio"
+   }
+  ]
+ },
+ {
+  "id": "07-scout-tower-30",
+  "url": "http://127.0.0.1:8787/scout",
+  "wait": 12,
+  "setup": "document.getElementById('btn-tour').click()",
+  "setupWait": 2,
+  "dur": 30,
+  "flow": true,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "Gedung berisi 100 AI trader",
+    "sub": "Scout Tower · simulasi"
+   },
+   {
+    "at": 3.33,
+    "h": "4 lantai: Rookie → Elite",
+    "sub": "naik kalau terbukti"
+   },
+   {
+    "at": 9.06,
+    "h": "10 terburuk dicoret tiap minggu",
+    "sub": "diganti AI baru"
+   },
+   {
+    "at": 13.17,
+    "h": "Dinilai setelah 30+ trade",
+    "sub": "hoki tidak dihitung"
+   },
+   {
+    "at": 18.89,
+    "h": "Yang terbaik masuk Academy",
+    "sub": ""
+   },
+   {
+    "at": 22.03,
+    "h": "Seleksi ketat untuk sinyal QF",
+    "sub": "link di bio"
+   }
+  ]
+ },
+ {
+  "id": "08-academy-30",
+  "url": "http://127.0.0.1:8787/academy",
+  "wait": 12,
+  "setup": "document.getElementById('btn-tour').click();setTimeout(()=>document.querySelector('canvas').scrollIntoView({block:'center'}),500)",
+  "setupWait": 2,
+  "dur": 31,
+  "flow": true,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "Kampus khusus AI trader 🎓",
+    "sub": "Quantum Academy · simulasi"
+   },
+   {
+    "at": 4.21,
+    "h": "Masuk: lolos 9 syarat",
+    "sub": "untung bersih · tanpa likuidasi"
+   },
+   {
+    "at": 8,
+    "h": "Ujian di data baru",
+    "sub": "bukan hafalan masa lalu"
+   },
+   {
+    "at": 13.23,
+    "h": "Lulus butuh IPK 3,85",
+    "sub": "sampai sekarang: 0 lulusan"
+   },
+   {
+    "at": 19.81,
+    "h": "Standar tinggi, tanpa kompromi",
+    "sub": ""
+   },
+   {
+    "at": 22.5,
+    "h": "Standar yang sama untuk sinyal QF",
+    "sub": "link di bio"
+   }
+  ]
+ },
+ {
+  "id": "09-sl-entry-30",
+  "qf": true,
+  "url": "http://localhost:8799/",
+  "wait": 7,
+  "setup": "(()=>{for(const e of document.querySelectorAll('*'))if(e.children.length===0&&/QF-REELS-TEST/.test(e.textContent))e.textContent=e.textContent.replace('QF-REELS-TEST','••••••');document.getElementById('btn-scan').scrollIntoView({block:'center'});document.getElementById('btn-scan').click()})()",
+  "setupWait": 22,
+  "dur": 34,
+  "flow": true,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "1 aturan setelah TP1",
+    "sub": "",
+    "js": "(()=>{let n=0;const iv=setInterval(()=>{scrollBy(0,3);if(++n>1000)clearInterval(iv)},33)})()"
+   },
+   {
+    "at": 5.09,
+    "h": "SL pindah ke harga entry",
+    "sub": "sisa posisi aman"
+   },
+   {
+    "at": 9.47,
+    "h": "Di lab: win rate 29% → 60%",
+    "sub": "sinyal sama · cara keluar beda"
+   },
+   {
+    "at": 16.4,
+    "h": "Profit kecil diamankan",
+    "sub": "daripada balik jadi loss"
+   },
+   {
+    "at": 21.64,
+    "h": "Bukan jaminan untung",
+    "sub": "tapi rugi lebih terkendali"
+   },
+   {
+    "at": 25.33,
+    "h": "Aturan ini ada di tiap kartu sinyal",
+    "sub": "link di bio"
+   }
+  ]
+ },
+ {
+  "id": "10-risk-1persen-30",
+  "url": "http://127.0.0.1:8787/",
+  "wait": 12,
+  "setup": "document.getElementById('btn-present').click()",
+  "setupWait": 3,
+  "dur": 30,
+  "flow": true,
+  "scenes": [
+   {
+    "at": 0,
+    "h": "Kenapa cuma risiko 1%?",
+    "sub": ""
+   },
+   {
+    "at": 4.54,
+    "h": "Modal $1.000 → maks rugi $10",
+    "sub": "kalau stop loss kena"
+   },
+   {
+    "at": 8.97,
+    "h": "Kalah 10x beruntun?",
+    "sub": "modal masih ±90%"
+   },
+   {
+    "at": 14.77,
+    "h": "Turun 10% → istirahat 72 jam",
+    "sub": "otomatis, tanpa emosi"
+   },
+   {
+    "at": 19.76,
+    "h": "Bertahan dulu, baru cari untung",
+    "sub": ""
+   },
+   {
+    "at": 22.73,
+    "h": "Sinyal QF sudah ada hitungan risikonya",
+    "sub": "link di bio"
+   }
+  ]
+ }
+]

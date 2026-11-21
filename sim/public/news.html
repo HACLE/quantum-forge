@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quantum Forge · News</title>
+<meta name="description" content="Berita crypto & makro live: headline dunia, delisting exchange, dan kalender FOMC/CPI/NFP.">
+<link rel="icon" href="/img/favicon.png">
+<meta name="theme-color" content="#05070a">
+<style>
+:root{--bg:#05070a;--panel:rgba(14,18,24,.82);--line:rgba(255,255,255,.08);--text:#eef2f7;--dim:rgba(238,242,247,.62);--faint:rgba(238,242,247,.38);
+  --em:#34d399;--gold:#e8c35a;--red:#f43f5e;--sky:#38bdf8;--mono:ui-monospace,"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:radial-gradient(1200px 600px at 80% -10%,rgba(52,211,153,.09),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(232,195,90,.07),transparent 60%),var(--bg);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);z-index:0}
+a{color:inherit}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:14px 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;padding:10px 0 14px}
+header img{width:40px;height:40px;border-radius:11px;border:1px solid rgba(232,195,90,.5);box-shadow:0 0 18px rgba(52,211,153,.25)}
+.brand b{display:block;font-weight:800;letter-spacing:3px;font-size:15px}
+.brand span{display:block;font-size:11px;letter-spacing:4px;color:var(--em);font-weight:700}
+.live{margin-left:auto;display:flex;align-items:center;gap:7px;font:700 11px var(--mono);letter-spacing:1.5px;color:var(--em);padding:6px 11px;border:1px solid rgba(52,211,153,.45);border-radius:999px;background:rgba(52,211,153,.08)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--em);box-shadow:0 0 10px var(--em);animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.35}}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.panel,main,aside{min-width:0}
+@media (min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 330px;align-items:start}.side{position:sticky;top:14px}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+h2{margin:0 0 10px;font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:800}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--dim);border-radius:999px;padding:6px 11px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.chip.on{color:#05070a;background:var(--em);border-color:var(--em)}
+.chip.warn.on{background:var(--red);border-color:var(--red);color:#fff}
+.chip.dl.on{background:var(--gold);border-color:var(--gold)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+select{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font:600 12px Inter,system-ui,sans-serif}
+.it{display:block;text-decoration:none;padding:11px 12px;border-radius:12px;border:1px solid transparent;transition:background .2s,border-color .2s}
+.it:hover{background:rgba(255,255,255,.04);border-color:var(--line)}
+.it+.it{margin-top:2px}
+.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font:600 11px var(--mono);color:var(--faint);margin-bottom:4px}
+.src{color:var(--sky)}
+.tt{font-weight:600;font-size:15px;color:var(--text)}
+.bd{font:800 10px var(--mono);letter-spacing:1px;padding:2px 7px;border-radius:6px}
+.bd.neg{background:rgba(244,63,94,.15);color:#ff7b93;border:1px solid rgba(244,63,94,.45)}
+.bd.dl{background:rgba(232,195,90,.14);color:var(--gold);border:1px solid rgba(232,195,90,.5)}
+.cn{color:var(--em)}
+.ev{display:flex;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.ev .cc{font:800 11px var(--mono);color:#05070a;background:var(--gold);border-radius:6px;padding:2px 6px;flex:none}
+.ev .nm{flex:1;min-width:0;font-weight:600;font-size:13.5px}
+.ev .nm small{display:block;color:var(--faint);font:500 11px var(--mono)}
+.cd{font:700 12.5px var(--mono);color:var(--em);text-align:right;white-space:nowrap}
+.cd.soon{color:var(--red)}
+.cd.past{color:var(--faint)}
+.empty{color:var(--faint);font-size:13px;padding:8px 4px}
+.foot{color:var(--faint);font-size:11.5px;margin-top:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="/img/logo-256.png" alt="">
+    <div class="brand"><b>QUANTUM FORGE</b><span>NEWS</span></div>
+    <div class="live"><i></i><span id="upd">LIVE</span></div>
+  </header>
+  <div class="grid">
+    <main class="panel">
+      <h2>FEED BERITA DUNIA</h2>
+      <div class="bar">
+        <button class="chip on" data-k="all">Semua</button>
+        <button class="chip warn" data-k="neg">⚠ Negatif</button>
+        <button class="chip dl" data-k="delist">Delisting</button>
+        <select id="coin" aria-label="Filter koin"><option value="">Semua koin</option></select>
+      </div>
+      <div class="chips" id="srcs"></div>
+      <div id="list" style="margin-top:8px"><div class="empty">Memuat…</div></div>
+    </main>
+    <aside class="side panel">
+      <h2>EVENT MAKRO BERDAMPAK TINGGI</h2>
+      <div id="macro"><div class="empty">Memuat…</div></div>
+      <div class="foot">Sekitar ±30 menit dari event USD berdampak tinggi (FOMC, CPI, NFP) harga crypto cenderung liar. Waktu ditampilkan dalam WIB.</div>
+    </aside>
+  </div>
+  <div class="foot">Headline &amp; tautan dari sumber aslinya (RSS publik, pengumuman Bybit/Binance, kalender ForexFactory). Klik untuk membaca di situs sumber. Informasi, bukan saran keuangan. Diperbarui otomatis tiap 60 detik.</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const wib = t => new Date(t).toLocaleString("id-ID", { timeZone: "Asia/Jakarta", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "baru" : m < 60 ? m + " mnt" : m < 1440 ? Math.round(m / 60) + " jam" : Math.round(m / 1440) + " hari"; };
+let D = { items: [], macro: [] }, F = { k: "all", src: "", coin: "" };
+function render() {
+  const srcs = [...new Set(D.items.map(i => i.src))];
+  $("srcs").innerHTML = ["", ...srcs].map(s => `<button class="chip${F.src === s ? " on" : ""}" data-src="${esc(s)}">${s ? esc(s) : "Semua sumber"}</button>`).join("");
+  const cnt = {}; for (const i of D.items) for (const c of i.coins || []) if (/^[A-Z0-9]{2,10}$/.test(c)) cnt[c] = (cnt[c] || 0) + 1;
+  const cs = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 30).map(x => x[0]).sort();
+  $("coin").innerHTML = `<option value="">Semua koin</option>` + cs.map(c => `<option${F.coin === c ? " selected" : ""}>${esc(c)}</option>`).join("");
+  const L = D.items.filter(i => (F.k === "all" || (F.k === "neg" && i.neg) || (F.k === "delist" && i.delist)) && (!F.src || i.src === F.src) && (!F.coin || (i.coins || []).includes(F.coin)));
+  $("list").innerHTML = L.length ? L.map(i => `<a class="it" ${i.url ? `href="${esc(i.url)}" target="_blank" rel="noopener noreferrer nofollow"` : ""}>
+    <div class="meta"><span class="src">${esc(i.src)}</span>· ${ago(i.t)}${i.delist ? ' <span class="bd dl">DELISTING</span>' : i.neg ? ' <span class="bd neg">⚠ NEGATIF</span>' : ""}${(i.coins || []).filter(c => cs.includes(c)).slice(0, 4).map(c => ` <span class="cn">$${esc(c)}</span>`).join("")}</div>
+    <div class="tt">${esc(i.title)}</div></a>`).join("") : `<div class="empty">Tidak ada berita untuk filter ini.</div>`;
+  renderMacro();
+}
+function renderMacro() {
+  const now = Date.now(), M = (D.macro || []).filter(e => e.t > now - 3600000).slice(0, 14);
+  $("macro").innerHTML = M.length ? M.map(e => { const d = e.t - now, a = Math.abs(d), h = Math.floor(a / 3600000), m = Math.floor(a % 3600000 / 60000), s = Math.floor(a % 60000 / 1000);
+    const txt = d < 0 ? "lewat " + (h ? h + "j " : "") + m + "m" : (h >= 24 ? Math.floor(h / 24) + "h " + (h % 24) + "j" : (h ? h + "j " : "") + m + "m " + String(s).padStart(2, "0") + "d");
+    return `<div class="ev"><span class="cc">${esc(e.country)}</span><div class="nm">${esc(e.title)}<small>${wib(e.t)} WIB</small></div><div class="cd${d < 0 ? " past" : d < 1800000 ? " soon" : ""}">${txt}</div></div>`; }).join("")
+    : `<div class="empty">Tidak ada event berdampak tinggi dalam jadwal minggu ini.</div>`;
+}
+async function load() {
+  try { const r = await fetch("/api/news-public", { cache: "no-store" }); if (!r.ok) throw 0; D = await r.json();
+    $("upd").textContent = "LIVE · " + new Date(D.at).toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" }); render(); }
+  catch (_) { $("upd").textContent = "OFFLINE"; }
+}
+document.addEventListener("click", e => { const b = e.target.closest("button.chip"); if (!b) return;
+  if (b.dataset.k) { F.k = b.dataset.k; document.querySelectorAll(".bar .chip").forEach(x => x.classList.toggle("on", x === b)); }
+  if (b.dataset.src !== undefined) F.src = b.dataset.src; render(); });
+$("coin").onchange = e => { F.coin = e.target.value; render(); };
+load(); setInterval(load, 60000); setInterval(renderMacro, 1000);
+</script>
+</body>
+</html>

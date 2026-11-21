@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>app.quantumforge.freqtrade-paper</string>
+  <key>ProgramArguments</key><array><string>/Users/chandra/AI/Quantum Forge/sim/freqtrade/.venv/bin/freqtrade</string><string>trade</string><string>--dry-run</string><string>-c</string><string>/Users/chandra/AI/Quantum Forge/sim/freqtrade/user_data/config.json</string><string>--userdir</string><string>/Users/chandra/AI/Quantum Forge/sim/freqtrade/user_data</string><string>-s</string><string>QFStrategy</string><string>--logfile</string><string>/Users/chandra/AI/Quantum Forge/sim/logs/freqtrade.log</string></array>
+  <key>WorkingDirectory</key><string>/Users/chandra/AI/Quantum Forge/sim/freqtrade</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>60</integer>
+  <key>Nice</key><integer>5</integer>
+  <key>StandardErrorPath</key><string>/Users/chandra/AI/Quantum Forge/sim/logs/freqtrade.err.log</string>
+</dict></plist>

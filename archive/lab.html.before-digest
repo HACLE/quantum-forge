@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png?v=2"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>Quantum Forge · Signal Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--em:#22C55E;--em2:#4ade80;--red:#F43F5E;--gold:#E8C35A;--cyan:#38BDF8;--bg:#05070b;--card:#0d1117;--card2:#11161e;--line:rgba(255,255,255,.08);--text:#EEF2F7;--dim:rgba(238,242,247,.62);--faint:rgba(238,242,247,.38);--disp:"Rajdhani",Inter,sans-serif;--mono:"JetBrains Mono",monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 500px at 20% -10%,rgba(56,189,248,.08),transparent 60%),radial-gradient(900px 400px at 90% 0,rgba(34,197,94,.07),transparent 60%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+  .wrap{max-width:1360px;margin:0 auto;padding:20px 20px 40px}
+  header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .logo{font:700 20px var(--disp);letter-spacing:3px}
+  .logo img{float:left;width:40px;height:40px;border-radius:11px;margin-right:12px;box-shadow:0 0 0 1px rgba(232,195,90,.35)}
+  .logo small{display:block;font:600 11px var(--disp);letter-spacing:5px;color:var(--cyan);margin-top:2px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;align-items:center}
+  .chip{font:600 11px Inter;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--dim);white-space:nowrap}
+  .chip b{color:var(--text)}
+  .chip.bull b{color:var(--em2)} .chip.bear b,.chip.crash b{color:var(--red)} .chip.range b{color:var(--gold)}
+  a.chip{text-decoration:none;color:var(--text)} a.chip:hover{border-color:rgba(255,255,255,.2)}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .kpi label{display:block;font:600 9.5px Inter;letter-spacing:1.4px;text-transform:uppercase;color:var(--faint)}
+  .kpi b{display:block;font:700 26px/1.1 var(--disp);margin-top:4px;white-space:nowrap}
+  .kpi small{display:block;font:500 10.5px var(--mono);color:var(--faint);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+  .card h3{margin:0 0 12px;font:700 13px var(--disp);letter-spacing:2.5px;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;gap:10px}
+  .card h3 em{font:500 10.5px Inter;letter-spacing:0;text-transform:none;color:var(--faint);font-style:normal}
+  .full{grid-column:1/-1}
+  .ins{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ins li{padding:10px 12px;border-radius:12px;background:var(--card2);border-left:3px solid var(--gold);font-size:13px;line-height:1.5;color:var(--text)}
+  .ins li.good{border-left-color:var(--em)} .ins li.bad{border-left-color:var(--red)} .ins li.info{border-left-color:var(--cyan);color:var(--dim)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{font:600 10px Inter;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.04);white-space:nowrap}
+  td.num,th.num{text-align:right;font-family:var(--mono)}
+  td.tw{white-space:normal}
+  .up{color:var(--em2)} .down{color:var(--red)} .flat{color:var(--dim)}
+  .bar{position:relative;height:8px;border-radius:6px;background:rgba(255,255,255,.05);min-width:80px}
+  .bar i{position:absolute;top:0;bottom:0;border-radius:6px}
+  .bar.c i{left:50%}
+  .bar.c::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:rgba(255,255,255,.25)}
+  .out{display:grid;gap:7px}
+  .out div{display:grid;grid-template-columns:110px 1fr 84px;gap:10px;align-items:center;font-size:12px}
+  .edge{display:flex;align-items:center;gap:8px}
+  .edge .bar{flex:1}
+  .out span{font-family:var(--mono);text-align:right;color:var(--dim)}
+  .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .empty{color:var(--faint);font-size:12.5px;padding:8px 0}
+  .tabs{display:flex;gap:6px}
+  .tabs button{font:600 11px Inter;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer}
+  .tabs button.on{background:var(--gold);color:#05070b;border-color:var(--gold)}
+  .tabs button.run{background:rgba(34,197,94,.14);color:var(--em2);border-color:rgba(34,197,94,.45)}
+  .tabs button.run:disabled{opacity:.5;cursor:wait}
+  th.v{text-align:center;border-left:1px solid var(--line)} td.vl{border-left:1px solid var(--line)}
+  .better{font-weight:700}
+  .foot{margin-top:16px;font-size:11px;color:var(--faint);line-height:1.6}
+  @media (max-width:1100px){.card{overflow-x:auto}.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.mini{grid-template-columns:1fr}}
+  @media (max-width:560px){.wrap{padding:14px}.kpis{grid-template-columns:repeat(2,1fr)}.chips{margin-left:0}.card{overflow-x:auto}}
+
+/* header tooltips (Indonesian explanations) */
+[data-tip]{position:relative;cursor:help;text-decoration:underline dotted rgba(255,255,255,.35);text-underline-offset:3px}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 8px);z-index:50;width:max-content;max-width:280px;white-space:normal;text-align:left;text-transform:none;letter-spacing:0;
+  background:#0b1220;color:#EEF2F7;border:1px solid rgba(232,195,90,.55);border-radius:10px;padding:10px 12px;font:500 13px/1.45 Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+[data-tip]:hover::before{content:"";position:absolute;left:14px;top:calc(100% + 3px);border:5px solid transparent;border-bottom-color:rgba(232,195,90,.55);z-index:51}
+th.num[data-tip]:hover::after{left:auto;right:0}
+.sug{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.sug li{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-left:3px solid var(--sg,#22C55E);border-radius:10px;padding:10px 12px}
+.sug b{display:block;font-size:13.5px;margin-bottom:4px}
+.sug .sev{font-size:12px;color:rgba(238,242,247,.7)}
+.sug .sac{font-size:12px;margin-top:5px;color:#E8C35A}
+.sug .tg{float:right;margin:0 0 4px 10px;font:700 9.5px Inter;letter-spacing:1px;text-transform:uppercase;opacity:.6}
+.libg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.libg div{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;font-size:12px}.libg b{display:block;font-size:13px;margin:3px 0}.libg em{font-style:normal;font:700 9.5px Inter;letter-spacing:1px;color:#E8C35A;text-transform:uppercase}.libg .rd{margin-top:6px;color:rgba(238,242,247,.6)}
+.sl3{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}@media(max-width:900px){.sl3{grid-template-columns:1fr}}.sl3 h4{margin:0 0 8px;font:700 11px Inter;letter-spacing:1px;text-transform:uppercase;opacity:.7}.st-LOLOS,.st-ADOPTED{color:#22C55E;font-weight:800}.st-GAGAL,.st-REJECTED{color:#F43F5E;font-weight:800}.st-TESTING,.st-EXPIRED{color:#E8C35A;font-weight:800}.st-DATA{color:#94a3b8;font-weight:800}
+.sl3>div{min-width:0;overflow-x:auto}.grid>*{min-width:0}.kpis>*{min-width:0}.kpi small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+@media (max-width:560px){.card h3{flex-direction:column;gap:4px;letter-spacing:1.5px}.card h3 small{letter-spacing:.5px}.libg{grid-template-columns:1fr}.sug li{overflow-wrap:anywhere}html,body{overflow-x:hidden}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><img src="/img/logo-256.png" alt="">QUANTUM FORGE™<small>SIGNAL LAB</small></div>
+    <div class="chips">
+      <span class="chip" id="c-ver">QF —</span>
+      <span class="chip" id="c-reg">BTC regime —</span>
+      <span class="chip" id="c-evo">Evolution —</span>
+      <span class="chip" id="c-upd">updated —</span>
+      <a class="chip" href="/forge-vision" style="border-color:rgba(232,195,90,.5);color:#E8C35A">◎ FORGE VISION</a>
+      <a class="chip" id="arena-link" href="/">← Agent Arena</a>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><label>Setups logged</label><b id="k-placed">—</b><small id="k-placed2">&nbsp;</small></div>
+    <div class="kpi"><label>Fill rate</label><b id="k-fill">—</b><small>setups that reached E1</small></div>
+    <div class="kpi"><label>Win rate</label><b id="k-wr">—</b><small id="k-wr2">&nbsp;</small></div>
+    <div class="kpi"><label>Profit factor</label><b id="k-pf">—</b><small>gross win / gross loss</small></div>
+    <div class="kpi"><label>Avg ROE / trade</label><b id="k-roe">—</b><small>on margin, all agents</small></div>
+    <div class="kpi"><label>Net P&amp;L</label><b id="k-pnl">—</b><small><span style="color:#22C55E;font-weight:800">● LIVE</span> · 25 agents · simulated money</small></div>
+  </section>
+
+  <section class="grid">
+    <div class="card full">
+      <h3>Saran untuk menaikkan akurasi &amp; win rate QF <small style="opacity:.6;font-weight:500">· dari backtest 1 tahun, sweep mingguan, validasi grade &amp; jurnal live</small></h3>
+      <ul class="sug" id="suggest"><li>Memuat…</li></ul>
+    </div>
+    <div class="card full">
+      <h3>Self-learning per jam <small style="opacity:.6;font-weight:500">· tiap jam win rate 24 jam terakhir dibandingkan 24 jam sebelumnya · NAIK = skill/rumus membaik · TURUN = dicari penyebabnya & cara berpikir agent diperbaiki · disimpan di Mac mini</small></h3>
+      <div id="hourly"><div class="empty">Memuat…</div></div>
+    </div>
+    <div class="card full">
+      <h3>Tes live: SL pindah ke entry setelah TP1 <small style="opacity:.6;font-weight:500">· semua 25 agent sejak 10 Nov 12:45 WIB · dibandingkan dengan trade sebelumnya · butuh ≥ 30 trade</small></h3>
+      <div id="betest"><div class="empty">Memuat…</div></div>
+      <div class="empty" style="padding-top:6px">📈 Riwayat win rate per jam dari awal: <a href="/api/winrate-hourly?format=csv" style="color:var(--gold)">download CSV</a> · <a href="/api/winrate-hourly" target="_blank" style="color:var(--gold)">JSON</a></div>
+    </div>
+    <div class="card full">
+      <h3>☀️ Ringkasan pagi <small style="opacity:.6;font-weight:500">· ditulis AI lokal di Mac mini (tanpa kredit Claude) dari angka yang dihitung kode · diperbarui tiap malam</small></h3>
+      <div id="summ"><div class="empty">Memuat…</div></div>
+    </div>
+    <div class="card full">
+      <h3>🗞️ Ringkasan mingguan <small style="opacity:.6;font-weight:500">· semua angka dari file lab, tidak dikarang · diperbarui tiap jam</small></h3>
+      <div id="dig"><div class="empty">Memuat…</div></div>
+    </div>
+    <div class="card full">
+      <h3>📡 Akurasi 7 hari vs backtest <small style="opacity:.6;font-weight:500">· shadow ledger (sinyal asli) · TP1 ÷ (TP1 + SL) · ALERT = batas atas Wilson 95% di bawah baseline backtest 1 tahun · cek tiap jam</small></h3>
+      <div id="acc"><div class="empty">Memuat…</div></div>
+    </div>
+    <div class="card full">
+      <h3>🔍 Kenapa live beda dari backtest? <small style="opacity:.6;font-weight:500">· sinyal live 30 hari, diputar ulang di candle arsip dengan level kartu yang sama · tiap malam</small></h3>
+      <div id="gap"><div class="empty">Memuat…</div></div>
+    </div>
+    <div class="card full">
+      <h3>🧪 Uji maju usulan (shadow A/B) <small style="opacity:.6;font-weight:500">· setting usulan vs live di sinyal live yang sama · paper · perlu n ≥ 30</small></h3>
+      <div id="abt"><div class="empty">Memuat…</div></div>
+    </div>
+    <div class="card full">
+      <h3>💸 Funding rate × SHORT <small style="opacity:.6;font-weight:500">· funding per 8 jam saat sinyal · dicatat sejak 15 Nov 2026</small></h3>
+      <div id="fund"><div class="empty">Memuat…</div></div>
+    </div>
+    <div class="card full">
+      <h3>📰 Gate risiko berita <small style="opacity:.6;font-weight:500">· delisting Bybit/Binance 72 jam, hack/exploit/lawsuit/unlock 24 jam, ±30 mnt FOMC/CPI/NFP · paper · dicatat sejak 15 Nov 2026 · usulan saja</small></h3>
+      <div id="ngate"><div class="empty">Memuat…</div></div>
+    </div>
+    <div class="card full">
+      <h3>🔻 Riset SHORT per rezim BTC <small style="opacity:.6;font-weight:500">· walk-forward: dipilih di 70% data lama, dinilai di 30% terbaru · backtest, bukan jaminan · hanya usulan, tidak dikirim ke worker.js</small></h3>
+      <div id="shs"><div class="empty">Memuat…</div></div>
+    </div>
+    <div class="card full">
+      <h3>🧪 Optuna malam (entry/SL/TP1) <small style="opacity:.6;font-weight:500">· dituning di train, dinilai di test yang belum dilihat · hanya usulan</small></h3>
+      <div id="opt"><div class="empty">Memuat…</div></div>
+    </div>
+    <div class="card full">
+      <h3>🎯 Fokus WR: filter mana yang benar-benar menaikkan win rate? <small style="opacity:.6;font-weight:500">· hanya entry yang terisi · dipilih di 9 bulan pertama, dinilai di 3 bulan terakhir · LOLOS = WR test ≥ +3 pt, n ≥ 100, profit/trade tidak turun · diulang tiap malam</small></h3>
+      <div id="wrf"><div class="empty">Memuat…</div></div>
+    </div>
+    <div class="card full">
+      <h3>Laporan mingguan LAB <small style="opacity:.6;font-weight:500">· rule yang membantu/merugikan (n ≥ 30) · usulan · sampel per rezim · dibuat otomatis tiap Minggu · <a href="/recap" style="color:var(--gold)">rekap sinyal QF →</a></small></h3>
+      <div id="weekly"><div class="empty">Memuat…</div></div>
+    </div>
+    <div class="card full">
+      <h3>Uji ide win rate untuk menaikkan win rate <small style="opacity:.6;font-weight:500">· setiap ide diuji terpisah melawan formula live · dipilih di 9 bulan pertama, dicek di 3 bulan terakhir · diulang tiap malam</small></h3>
+      <div id="winlab"><div class="empty">Memuat…</div></div>
+    </div>
+    <div class="card full">
+      <h3>Usulan perubahan rumus QF · menunggu persetujuan kamu <small style="opacity:.6;font-weight:500">· dibuat otomatis tiap hari dari hasil LAB yang lolos uji · rumus QF asli tidak berubah sampai kamu setuju</small></h3>
+      <div id="drafts"></div>
+    </div>
+    <div class="card full">
+      <h3>Auto-learning harian · setiap 13:00 WIB <small style="opacity:.6;font-weight:500">· saran disimpan per tanggal di Mac mini, dipasang ke 25 agent keesokan harinya · rumus QF tidak berubah</small></h3>
+      <div id="autolearn"></div>
+    </div>
+    <div class="card full">
+      <h3>Laporan proposal QF harian <small style="opacity:.6;font-weight:500" id="prop-meta">· 14 hari terakhir · lolos = ≥30 trade &amp; unggul in-sample DAN out-of-sample · tidak mengubah rumus QF otomatis</small></h3>
+      <div id="proposals"></div>
+    </div>
+    <div class="card full">
+      <h3>Self-learning: gate shadow (champion vs challenger) · sinyal yang di-skip · seleksi mingguan</h3>
+      <div class="sl3"><div><h4>Rule baru di shadow gate</h4><div id="gate"></div></div><div><h4>Sinyal yang di-skip agent</h4><div id="skips"></div><h4 style="margin-top:14px">Seleksi mingguan (return / drawdown)</h4><div id="evo"></div></div></div>
+    </div>
+    <div class="card full">
+      <h3>Perpustakaan trading · bahan self-learning agent <small style="opacity:.6;font-weight:500">· prinsip hanya diadopsi bila jurnal live tidak membantahnya</small></h3>
+      <div class="libg" id="library"></div>
+    </div>
+    <div class="card full">
+      <h3>Rekomendasi untuk sinyal QF <em>dari shadow ledger (kartu QF yang dipublikasi) + backtest validasi · backtest, bukan jaminan</em></h3>
+      <div id="qfrecs"><div class="empty">Memuat…</div></div>
+      <div class="empty" style="padding:12px 0 6px"><b>Catatan dari agent arena (bukan kartu QF)</b> — statistik jurnal 25 agent simulasi, bukan hasil sinyal QF yang dipublikasi.</div>
+      <ul class="ins" id="insights"></ul>
+    </div>
+
+    <div class="card full">
+      <h3>Risk desk <em>house rules for all 25 agents · <span style="color:#22C55E;font-weight:800">● LIVE</span> simulated only</em></h3>
+      <div id="risk"></div>
+    </div>
+
+    <div class="card full">
+      <h3>Live A/B · BTC regime filter + SHORT mirror <em>every QF signal traded LIVE (simulated) as published (1x, fees) · tagged by BTC 1H EMA25 vs EMA99 at signal time</em></h3>
+      <div id="sh-status" class="empty" style="padding-top:0"></div>
+      <div id="shadow"></div>
+    </div>
+
+    <div class="card">
+      <h3>Rule edge <em>win rate when the rule is true vs overall (n ≥ 5)</em></h3>
+      <div id="rules"></div>
+    </div>
+
+    <div class="card">
+      <h3>Outcomes <em>every logged setup</em></h3>
+      <div class="out" id="outcomes"></div>
+      <h3 style="margin-top:18px">By QF version <em>A/B per versi rumus</em></h3>
+      <div id="byVersion"></div>
+      <h3 style="margin-top:18px">By side <em>SHORT = lab-only mirror of the QF formula; its rules are evaluated mirrored</em></h3>
+      <div id="bySide"></div>
+    </div>
+
+    <div class="card full">
+      <div class="mini">
+        <div><h3>By BTC regime (UP / DOWN / RANGE / CRASH)</h3><div id="byRegime"></div></div>
+        <div><h3>By leverage</h3><div id="byLev"></div></div>
+        <div><h3>By entry depth</h3><div id="byLeg"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>By trader skill</h3>
+      <div id="bySkill"></div>
+    </div>
+
+    <div class="card">
+      <h3>By 4H trend (MTF)</h3>
+      <div id="byMtf"></div>
+    </div>
+
+    <div class="card full">
+      <h3>Historical backtest · v1.4.3 vs live v1.4.4 (incl. lab-only SHORT mirror) <span class="tabs"><button data-u="majors" class="on">Majors</button><button data-u="hot">Hot coins</button><button id="bt-run" class="run">▶ Run backtest</button></span></h3>
+      <div id="bt-status" class="empty" style="padding-top:0"></div>
+      <div id="backtest"></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span style="color:#22C55E;font-weight:800">● LIVE</span> lab: 25 simulated agents trade every Quantum Forge setup on live Bybit prices (fees + liquidation simulated).
+    Each row in the journal stores every analysis rule, BTC regime, 4H trend, funding and the final outcome, so the numbers above judge the QF signal itself.
+    Small samples are noisy — treat conclusions as reliable after ~100+ finished trades. Not financial advice.
+  </div>
+</div>
+<script src="/lab.js?v=qfrecs3"></script>
+</body>
+</html>

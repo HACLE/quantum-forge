@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png?v=2"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rekap Sinyal QF</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Rajdhani:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070d;--tx:#EEF2F7;--dim:rgba(238,242,247,.6);--line:rgba(255,255,255,.09);--em:#22C55E;--red:#F43F5E;--gold:#E8C35A}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,rgba(34,197,94,.08),transparent),radial-gradient(900px 500px at 90% 0,rgba(168,85,247,.08),transparent),var(--bg);color:var(--tx);font:14px/1.5 Inter,sans-serif;padding:24px 16px}
+.wrap{max-width:1080px;margin:0 auto}h1{font:700 30px Rajdhani,sans-serif;letter-spacing:2px;margin:0}h2{font:700 16px Rajdhani,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin:26px 0 8px}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--em);font:700 13px Rajdhani,sans-serif;letter-spacing:2px;border:1px solid rgba(34,197,94,.5);background:rgba(34,197,94,.1);padding:3px 10px;border-radius:999px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--em);box-shadow:0 0 8px var(--em)}
+.note{color:var(--dim);font-size:13px;margin:8px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.k{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.03)}.k label{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--dim)}.k b{font:700 26px Rajdhani,sans-serif}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--dim);font-weight:600;font-size:11px;letter-spacing:.5px;text-transform:uppercase}td.v,th.v{text-align:right;font-family:"JetBrains Mono",monospace}
+.up{color:#4ade80}.down{color:#fb7185}.sm{color:var(--gold);font-size:11px;margin-left:6px}
+a{color:var(--gold)}
+</style>
+</head>
+<body><div class="wrap">
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><h1>REKAP SINYAL QUANTUM FORGE</h1><span class="live"><i></i>LIVE</span></div>
+  <p class="note" id="src">Memuat…</p>
+  <p class="note">Hanya dari <b>shadow ledger</b>: setiap sinyal QF yang benar-benar dipublikasi, diikuti dengan harga live pada 1x tanpa leverage, fee termasuk, mengikuti tangga entry/TP/SL di kartu. Bukan P&amp;L arena agent, bukan backtest, dan bukan janji hasil. Baris dengan n &lt; 30 ditandai <span class="sm" style="margin:0">n kecil</span>.</p>
+  <div class="kpis" id="kpis"></div>
+  <h2>Per sisi</h2><div class="tw" id="side"></div>
+  <h2>Per grade (dicatat sejak 13/11/2026)</h2><div class="tw" id="grade"></div>
+  <h2>Skor Kronos saat sinyal terbit (peluang TP1 sebelum SL)</h2><p class="note" id="knote"></p><div class="tw" id="kron"></div>
+  <h2>Per tren BTC saat sinyal</h2><div class="tw" id="btc"></div>
+  <h2>Sisi × tren BTC (target ~100 trade per baris)</h2><div class="tw" id="reg"></div>
+  <h2>Cara posisi selesai</h2><div class="tw" id="why"></div>
+  <h2>Per hari (WIB)</h2><div class="tw" id="day"></div>
+  <p class="note"><a href="/lab">← kembali ke LAB</a></p>
+</div>
+<script>
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const P = x => x == null ? "—" : (x * 100).toFixed(1) + "%", R = x => x == null ? "—" : (x >= 0 ? "+" : "") + (x * 100).toFixed(2) + "%", c = x => x == null ? "" : x >= 0 ? "up" : "down";
+const sm = n => n < 30 ? '<span class="sm">n kecil</span>' : "";
+const tbl = rows => `<table><tr><th>Kelompok</th><th class="v">n</th><th class="v">Win rate</th><th class="v">TP1 vs SL</th><th class="v">Rata-rata/trade</th><th class="v">Total (1x)</th><th class="v">PF</th></tr>` +
+  (rows.map(r => `<tr><td>${esc(r.k)}${sm(r.n)}</td><td class="v">${r.n}</td><td class="v">${P(r.wr)}</td><td class="v">${P(r.tp1)} <small>n=${r.tp1N ?? "—"}</small></td><td class="v ${c(r.avg)}">${R(r.avg)}</td><td class="v ${c(r.sum)}">${R(r.sum)}</td><td class="v">${r.pf == null ? "—" : r.pf.toFixed(2)}</td></tr>`).join("") || `<tr><td colspan="7">Belum ada sinyal selesai.</td></tr>`) + "</table>";
+async function go() {
+  const r = await fetch("/api/recap"); if (!r.ok) { $("src").textContent = "Gagal memuat (login dulu di /lab)."; return; }
+  const d = await r.json(), T = d.total;
+  $("src").textContent = `Sejak ${d.since ? new Date(d.since).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }) + " WIB" : "—"} · ${d.published} sinyal dipublikasi · ${d.resolved} selesai · ${d.noFill} tidak terisi · ${d.pending} masih berjalan.`;
+  $("kpis").innerHTML = [["Sinyal selesai", T.n + (T.n < 30 ? " · n kecil" : "")], ["Win rate", P(T.wr)], ["TP1 vs SL", P(T.tp1) + " · n=" + T.tp1N], ["Masih jalan / time-out", T.waitN + " (tidak dihitung)"], ["Miss / tidak entry", d.noFill + " (tidak dihitung)"], ["Rata-rata / trade", R(T.avg)], ["Profit factor", T.pf == null ? "—" : T.pf.toFixed(2)]]
+    .map(([k, v]) => `<div class="k"><label>${k}</label><b>${v}</b></div>`).join("");
+  $("kron").innerHTML = (d.byKronos || []).length ? tbl(d.byKronos) : "<p class=\"note\">Belum ada sinyal ber-skor Kronos yang selesai.</p>"; $("knote").textContent = `${d.kronosScored || 0} sinyal sudah dinilai Kronos (dinilai otomatis di Mac mini beberapa menit setelah terbit, tanpa melihat masa depan). Backtest: Kronos ≥ 60% → WR 70,4% vs 67,1% (n 108). Ini uji live-nya.`; $("side").innerHTML = tbl(d.bySide); $("grade").innerHTML = (d.byGrade || []).length ? tbl(d.byGrade) : "<p class=\"note\">Belum ada sinyal ber-grade yang selesai \u2014 tunggu data.</p>"; $("btc").innerHTML = tbl(d.byBtc); $("why").innerHTML = tbl(d.byReason); $("day").innerHTML = tbl([...d.byDay].reverse());
+  $("reg").innerHTML = `<table><tr><th>Baris</th><th class="v">n</th><th class="v">Win rate</th><th class="v">Kurang ke ~100</th></tr>` + d.regime.rows.map(x => `<tr><td>${esc(x.row)}${sm(x.qf.n)}</td><td class="v">${x.qf.n}</td><td class="v">${P(x.qf.wr)}</td><td class="v">${x.qfToGo}</td></tr>`).join("") + "</table>";
+}
+go(); setInterval(go, 300000);
+</script>
+</body></html>

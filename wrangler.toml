@@ -1,0 +1,10 @@
+# Mirrors the live "qf" Worker settings (read from Cloudflare 2026-11-10). Secrets (ADMIN_PWD, VISION_KEY) live in Cloudflare only.
+name = "qf"
+main = "worker.js"
+compatibility_date = "2026-01-06"
+
+kv_namespaces = [{ binding = "VAULT", id = "b968079472ad4c7e8af60b967a1a00ab" }]
+analytics_engine_datasets = [{ binding = "CF_ACCOUNT_ID", dataset = "qf_visits" }]
+
+[observability]
+enabled = true

@@ -1,0 +1,42 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+.dev.vars
+sim/freqtrade/user_data/config.json
+
+# runtime data, databases, logs, backups (large or private)
+sim/data/
+sim/logs/
+sim/backups-daily/
+sim/freqtrade/user_data/data/
+sim/freqtrade/user_data/backtest_results/
+sim/freqtrade/user_data/*.sqlite*
+*.db
+*.sqlite
+*.log
+
+# media (GBs) — keep scripts/specs/captions, not the videos
+sim/reels/**/*.mp4
+sim/reels/**/*.wav
+sim/reels/**/*.pcm
+sim/reels/frames-*/
+promo/**/*.mp4
+
+# environments, caches, vendored deps
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.wrangler/
+.DS_Store
+graphify-out/
+
+# tool state, nested repos, render artifacts
+.claude-flow/
+.swarm/
+.hyperframes/
+sim/vendor/
+.claude/launch.json

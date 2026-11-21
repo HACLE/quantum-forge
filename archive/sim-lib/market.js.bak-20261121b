@@ -1,0 +1,73 @@
+// Bybit public market data with small caches + a live price feed (REST poll of all linear tickers).
+const BYBIT = "https://api.bybit.com";
+const TICKERS_URL = `${BYBIT}/v5/market/tickers?category=linear`;
+
+async function getJson(url, ms = 9000) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal, headers: { accept: "application/json" } });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (_) {
+    return null;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+/* ---------- live prices ---------- */
+export const prices = new Map();      // symbol -> lastPrice
+export const feedStatus = { ok: false, lastOk: 0, fails: 0 };
+let lastTickerList = null;
+let lastTickerAt = 0;
+
+async function pollTickers() {
+  const j = await getJson(TICKERS_URL, 6000);
+  const list = j && j.result && Array.isArray(j.result.list) ? j.result.list : null;
+  if (!list) { feedStatus.ok = false; feedStatus.fails++; return; }
+  for (const m of list) {
+    const p = parseFloat(m.lastPrice);
+    if (isFinite(p) && p > 0) prices.set(m.symbol, p);
+  }
+  lastTickerList = list;
+  lastTickerAt = Date.now();
+  feedStatus.ok = true; feedStatus.lastOk = lastTickerAt; feedStatus.fails = 0;
+}
+
+export function startPriceFeed(intervalMs = 2000, onTick = () => {}) {
+  let busy = false, feedDownAt = 0, tickErrs = 0;
+  const run = async () => {
+    if (busy) return;
+    busy = true;
+    const wasOk = feedStatus.ok, t0 = Date.now();
+    try {
+      await pollTickers();
+      if (wasOk && !feedStatus.ok) console.error(`[feed] DOWN ${new Date().toISOString()} poll ${Date.now() - t0}ms`);
+      if (!wasOk && feedStatus.ok && feedDownAt) console.error(`[feed] UP after ${Math.round((Date.now() - feedDownAt) / 1000)}s`);
+      feedDownAt = feedStatus.ok ? 0 : (feedDownAt || Date.now());
+      if (feedStatus.ok) { try { onTick(); } catch (e) { tickErrs++; if (tickErrs <= 5 || tickErrs % 100 === 0) console.error(`[tick] error #${tickErrs}:`, e && e.stack || e); } }
+    } finally { busy = false; }
+  };
+  run();
+  return setInterval(run, intervalMs);
+}
+
+/* ---------- data used by the scan engine ---------- */
+export async function getTickerList() {
+  if (lastTickerList && Date.now() - lastTickerAt < 15000) return lastTickerList;
+  await pollTickers();
+  return lastTickerList;
+}
+
+const klineCache = new Map(); // symbol -> { at, rows }
+export async function getKlines(symbol, interval = "60", limit = 200) {
+  const ck = symbol + ":" + interval + ":" + limit;
+  const c = klineCache.get(ck);
+  if (c && Date.now() - c.at < (interval === "60" ? 5 * 60 * 1000 : 60 * 1000)) return c.rows;
+  const url = `${BYBIT}/v5/market/kline?category=linear&symbol=${encodeURIComponent(symbol)}&interval=${interval}&limit=${limit}`;
+  const j = await getJson(url, 9000);
+  const rows = j && j.result && Array.isArray(j.result.list) ? j.result.list : null;
+  if (rows && rows.length > 30) klineCache.set(ck, { at: Date.now(), rows });
+  return rows;
+}

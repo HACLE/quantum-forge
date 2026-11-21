@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><script src="/i18n.js?v=2"></script><link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png?v=2"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Rajdhani:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<style>
+:root{--bg:#05070d;--tx:#EEF2F7;--dim:rgba(238,242,247,.6);--dim2:rgba(238,242,247,.4);--line:rgba(255,255,255,.09);--em:#22C55E;--red:#F43F5E;--gold:#E8C35A;--purple:#a855f7;--paper:#F59E0B}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,rgba(168,85,247,.08),transparent),radial-gradient(900px 500px at 90% 0,rgba(34,197,94,.06),transparent),var(--bg);color:var(--tx);font:14px/1.5 Inter,sans-serif;padding:22px 20px 40px}
+.wrap{max-width:1160px;margin:0 auto}
+.topbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+h1{font:700 24px Rajdhani,sans-serif;letter-spacing:2px;margin:0;display:flex;align-items:center;gap:10px}
+h1 img{width:34px;height:34px;border-radius:8px}
+.spacer{flex:1}
+h2{font:700 14px Rajdhani,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin:30px 0 4px;display:flex;align-items:center;gap:8px}
+h2 small{font:500 11px Inter,sans-serif;text-transform:none;letter-spacing:0;color:var(--dim2)}
+.paper{display:inline-flex;align-items:center;gap:6px;color:var(--paper);font:700 11.5px Rajdhani,sans-serif;letter-spacing:1.5px;border:1px solid rgba(245,158,11,.5);background:rgba(245,158,11,.12);padding:4px 11px;border-radius:999px}
+.paper i{width:7px;height:7px;border-radius:50%;background:var(--paper);box-shadow:0 0 8px var(--paper);animation:p 1.4s infinite}@keyframes p{50%{opacity:.35}}
+.note{color:var(--dim);font-size:12.5px;margin:4px 0 12px;max-width:860px}
+.navlink{color:var(--dim);font-size:12.5px;text-decoration:none}.navlink:hover{color:var(--tx)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;background:rgba(255,255,255,.015)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--dim);font-weight:600;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase}td.v,th.v{text-align:right;font-family:"JetBrains Mono",monospace}
+.pass{color:#4ade80;font-weight:700}.fail{color:var(--dim)}.gold{color:var(--gold)}
+.chip{display:inline-block;padding:1px 7px;border-radius:999px;font:600 10.5px "JetBrains Mono",monospace}
+.chip.akademi{background:rgba(168,85,247,.18);color:#c084fc}.chip.mutasi{background:rgba(34,197,94,.15);color:#4ade80}.chip.acak{background:rgba(96,165,250,.15);color:#93c5fd}
+.gatebox{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.k{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:rgba(255,255,255,.03)}.k label{display:block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--dim)}.k b{font:700 21px Rajdhani,sans-serif}
+a{color:var(--gold)}
+.wq{border-bottom:1px dashed var(--dim2);cursor:help;position:relative}
+.wq:hover .tip,.wq:active .tip{display:block}
+.tip{display:none;position:absolute;z-index:5;bottom:130%;left:0;width:260px;background:#10121f;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:400 11.5px/1.5 Inter,sans-serif;color:var(--tx);white-space:normal;box-shadow:0 8px 30px -8px #000}
+button.chip{display:inline-flex;align-items:center;gap:6px;color:var(--gold);background:rgba(232,195,90,.08);border:1px solid rgba(232,195,90,.4);font:700 12px Rajdhani,sans-serif;letter-spacing:1px;padding:4px 11px;border-radius:999px;cursor:pointer}
+button.chip.on{background:rgba(232,195,90,.28)}
+button.tvbtn{background:linear-gradient(90deg,#C9A24B,#E8C35A);color:#14110a;border:none}button.tvbtn:hover{filter:brightness(1.08)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin:10px 0 6px}
+.rbox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.025)}
+.rbox h4{margin:0 0 8px;font:700 13px Rajdhani,sans-serif;letter-spacing:1px;color:var(--gold)}
+.rbox ol{margin:0;padding-left:20px;font-size:12.5px}.rbox li{margin:3px 0}.rbox li span{color:var(--dim)}
+.miss{display:inline-block;margin:1px 3px 1px 0;padding:0 7px;border-radius:999px;background:rgba(244,63,94,.12);color:#fda4af;font-size:10.5px}
+.mod .mt .wq{border-bottom-color:rgba(232,195,90,.6)}.mod .mt .tip{font-weight:400;letter-spacing:0}
+
+/* ---- skill modules (the filter catalog as a training curriculum) ---- */
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:6px}
+.mod{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:rgba(255,255,255,.025);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.mod .mt{font:700 12.5px Rajdhani,sans-serif;letter-spacing:.5px;color:var(--tx);margin-bottom:6px}
+.mod .mstat{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}
+.mod .mstat b{color:var(--gold);font-family:"JetBrains Mono",monospace}
+.mod.has-grad{border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.05)}
+
+/* ---- candidate training cards ---- */
+.candgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:6px}
+.ccard{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:rgba(255,255,255,.025)}
+.ccard.pass{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.06)}
+.ccard .cn{font:700 13px Rajdhani,sans-serif;letter-spacing:.3px}
+.ccard .cf{color:var(--dim);font-size:11px;margin:1px 0 8px}
+.ccard .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:6px}
+.ccard .bar>i{display:block;height:100%;border-radius:3px}
+.ccard .stage{font-size:10.5px}
+.ccard .cstats{display:flex;gap:10px;margin-top:8px;font-size:10.5px;color:var(--dim)}
+.ccard .cstats b{color:var(--tx);font-family:"JetBrains Mono",monospace}
+
+/* ---- 3D campus hero ---- */
+.campus-wrap{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#050814;margin-top:10px;box-shadow:0 14px 50px -20px rgba(0,0,0,.85)}
+#campus3d{display:block;width:100%;height:420px}
+.campus-hint{position:absolute;left:12px;bottom:10px;color:#fff;font-size:10.5px;background:rgba(8,12,30,.7);padding:3px 9px;border-radius:999px;backdrop-filter:blur(6px);pointer-events:none}
+.campus-empty{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:none;flex-direction:column;gap:3px;color:var(--dim);font-size:12px;text-align:center;pointer-events:none;background:rgba(8,12,30,.78);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 14px;backdrop-filter:blur(8px)}
+.campus-empty b{font:700 15px Rajdhani,sans-serif;letter-spacing:1px;color:var(--tx)}
+.ccard.flash{animation:flashcc 1.1s ease}
+@keyframes flashcc{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 2px var(--gold),0 0 24px -4px var(--gold)}}
+@media(max-width:640px){body{padding:14px 10px 30px}h1{font-size:19px;flex-wrap:wrap}.kpis{grid-template-columns:repeat(2,1fr)}.k b{font-size:17px}table{font-size:11px}th,td{padding:5px 6px}.tip{width:200px}.modgrid,.candgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#campus3d{height:280px}.campus-empty{top:auto;bottom:8px;font-size:10.5px;padding:6px 10px}.campus-empty b{font-size:13px}.campus-hint{display:none}}
+:root.tv body{background:#000}:root.tv .wrap{max-width:100%}
+</style>
+</head>
+<body><div class="wrap">
+  <div class="topbar">
+    <h1><img src="/img/logo-256.png" alt="Quantum Forge">QUANTUM ACADEMY</h1>
+    <span class="paper"><i></i>PAPER · PUSAT PELATIHAN</span>
+    <div class="spacer"></div>
+    <a class="navlink" href="/">← Arena</a>
+    <a class="navlink" href="/scout">Scout Tower →</a>
+    <a class="navlink" href="/lab">LAB →</a>
+    <button class="chip tvbtn" id="btn-tv" title="Layar penuh untuk presentasi di TV (F)">⛶ LAYAR PENUH</button>
+  </div>
+  <p class="note">Pusat pelatihan simulasi/backtest (PAPER), bukan sinyal live. Kandidat Academy <b>hanya</b> berasal dari <a href="/scout">Scout Tower</a>: agent harus lolos <b>semua syarat Tower</b> (lantai Elite, lolos 9 syarat ketat di bawah). Baru setelah itu ia diuji Academy di data historis yang belum pernah dilihat. Tidak ada kandidat buatan.</p>
+
+  <div class="campus-wrap">
+    <canvas id="campus3d"></canvas>
+    <span class="campus-hint">Klik kandidat untuk lihat kartunya di bawah</span>
+    <div class="campus-empty" id="campusEmpty"><b>🏫 Belum ada kandidat</b><span id="campusEmptyTxt">Menunggu agent Scout Tower genap 5 hari.</span></div>
+  </div>
+
+  <h2>📊 Status terbaru</h2>
+  <div class="kpis" id="kpis"></div>
+  <p class="note" id="win"></p>
+
+  <h2>📜 Syarat masuk &amp; lulus (seleksi ketat)</h2>
+  <div class="rules" id="rules"></div>
+  <p class="note" id="rulesNote"></p>
+  <h2>🎯 Paling dekat lolos sekarang</h2>
+  <div class="tw" id="closest"></div>
+
+  <h2>📚 Modul keahlian <small>— skill agent yang sedang ditempa di Scout Tower</small></h2>
+  <p class="note">Di kampus 3D, <b>10 besar Scout Tower</b> yang sedang senggang (tidak ada posisi terbuka) terlihat membaca di perpustakaan. Ini tampilan saja: tidak mengubah cara mereka trading. Academy menampung sampai <b>25 kandidat</b> sekaligus (seluruh lantai Elite); tidak ada batas satu agent per 5 hari.</p>
+  <div class="modgrid" id="modules"></div>
+
+  <h2>🧑‍🎓 Kandidat Academy <small>— dari Scout Tower (lolos 9 syarat) → ujian Academy → lulus</small></h2>
+  <div class="candgrid" id="cand"></div>
+
+  <h2>🏅 Alumni (lulus Scout Tower + Academy)</h2>
+  <div class="tw" id="grads"></div>
+
+  <h2>⚖️ Perbandingan asal agent di Scout Tower</h2>
+  <p class="note">Agent yang sudah dinilai (minimal 30 trade selesai) di Scout Tower, menurut asalnya.</p>
+  <div class="tw" id="origin"></div>
+
+  <h2>✅ Usulan ke /lab (lulus Scout Tower DAN Academy)</h2>
+  <p class="note">Baris ini tidak pernah mengubah worker.js secara otomatis — hanya usulan untuk ditinjau manusia di <a href="/lab">/lab</a>.</p>
+  <div class="tw" id="promo"></div>
+</div>
+<script type="module">
+import { skillTip } from "/skills.js";
+const skillSpan = (k, label) => `<span class="wq">${esc(label || k)}<span class="tip">${esc(skillTip(k))}</span></span>`;
+const $ = id => document.getElementById(id), esc = s => String(s ?? "—").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const P = x => x == null ? "—" : (x * 100).toFixed(1) + "%", N = x => x == null ? "—" : x;
+function stageOf(c) {
+  if (c.graduated) return { label: "✅ Lulus Academy → jadi usulan /lab", pct: 100, cls: "pass" };
+  const n = ["tp1Edge", "n", "pf", "dd"].filter(k => c.gates[k]).length;
+  return { label: `🧠 Ujian Academy: ${n}/4 syarat terpenuhi`, pct: 40 + n * 14, cls: "fail" };
+}
+function candCard(c) {
+  const s = stageOf(c);
+  return `<div class="ccard ${s.cls}" id="cc-${esc(c.id)}"><div class="cn">${esc(c.id)}</div><div class="cf">📖 ${skillSpan(c.filterKey, c.filterLabel)} · ${N(c.scoutDays)} hari di Tower</div>
+    <div class="bar"><i style="width:${s.pct}%;background:${s.cls === "pass" ? "#4ade80" : "#E8C35A"}"></i></div>
+    <div class="stage ${s.cls}">${s.label}</div>
+    <div class="cstats"><span>trade live <b>${N(c.towerN)}</b></span><span>win rate teruji <b>${P(c.tp1Lo)}</b></span><span>PF <b>${c.test ? (c.test.pf?.toFixed(2) ?? "—") : "—"}</b></span></div></div>`;
+}
+async function go() {
+  const [ar, as] = await Promise.all([fetch("/api/academy"), fetch("/api/scout")]);
+  if (!ar.ok) { $("win").textContent = "Gagal memuat (login dulu di /lab)."; return; }
+  const d = await ar.json(), L = d.latest, T = L && L.academy.tower;
+  if (!T) { $("win").textContent = "Belum ada data — job Academy belum jalan dengan alur baru."; $("cand").innerHTML = '<p class="note">Belum ada kandidat.</p>'; $("modules").innerHTML = ""; $("kpis").innerHTML = ""; }
+  else {
+    const C = L.academy.candidates, grads = C.filter(c => c.graduated).length;
+    const first = T.startedAt ? new Date(T.startedAt + T.minDays * 86400000).toLocaleString("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " WIB" : "—";
+    $("kpis").innerHTML = [["Agent di Scout Tower", T.agents], ["Agent tertua di Tower", T.oldestDays.toFixed(1) + " / " + T.minDays + " hari"], ["Sudah ≥ 30 trade", T.judged + " agent"], ["Lolos 9 syarat Tower", T.eligibleNow + " agent"],
+      ["Kandidat Academy", C.length], ["Lulus Academy", grads]].map(([k, v]) => `<div class="k"><label>${k}</label><b>${esc(v)}</b></div>`).join("");
+    $("win").textContent = `Diperbarui ${new Date(L.at).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })} WIB (tiap jam). Uji Academy memakai histori ${new Date(L.academy.from).toLocaleDateString("id-ID")} – ${new Date(L.academy.to).toLocaleDateString("id-ID")}.`;
+    const emptyMsg = T.oldestDays < T.minDays ? `Belum ada kandidat: agent tertua di Scout Tower baru ${T.oldestDays.toFixed(1)} hari dari syarat ${T.minDays} hari. Paling cepat kandidat pertama muncul ${first}, kalau ia juga sudah lolos semua syarat Tower.`
+      : `Belum ada kandidat: belum ada agent yang lolos semua 9 syarat Tower.`;
+    const r = T.rules || { days: 5, n: 50, elite: 25, lo: 0.5, pf: 1.3, dd: 0.2, best: 0.35, examN: 100, examPF: 1.3, examDD: 0.25 }, pc = x => Math.round(x * 100) + "%";
+    $("rules").innerHTML = `<div class="rbox"><h4>Tahap 1 — Scout Tower (semua 9 wajib, data live uang simulasi)</h4><ol>
+      <li><b>Minimal ${r.days} hari di Tower</b> <span>— cukup lama melewati beberapa kondisi pasar</span></li>
+      <li><b>Minimal ${r.n} trade selesai</b> <span>— sampel cukup besar; 30 hanya syarat “dinilai”</span></li>
+      <li><b>Lantai Elite (peringkat 1–${r.elite})</b> <span>— unggul dibanding 99 agent lain</span></li>
+      <li><b>Win rate teruji ≥ ${pc(r.lo)}</b> <span>— lebih baik dari lempar koin dengan keyakinan 95%</span></li>
+      <li><b>Profit factor ≥ ${r.pf}</b> <span>— total untung minimal ${r.pf}x total rugi, sesudah fee</span></li>
+      <li><b>Saldo di atas modal awal 1000</b> <span>— benar-benar profit bersih</span></li>
+      <li><b>Max drawdown ≤ ${pc(r.dd)}</b> <span>— tidak pernah jatuh dalam dari puncak saldo</span></li>
+      <li><b>0 likuidasi</b> <span>— manajemen risiko tidak pernah jebol</span></li>
+      <li><b>Trade untung terbesar ≤ ${pc(r.best)} dari total untung</b> <span>— bukan hasil satu trade hoki</span></li></ol></div>
+      <div class="rbox"><h4>Tahap 2 — Ujian Academy (semua 4 wajib, data historis yang belum pernah dilihat)</h4><ol>
+      <li><b>TP1 di atas baseline (Wilson 95%)</b> <span>— lebih sering kena target daripada sinyal tanpa filter</span></li>
+      <li><b>Minimal ${r.examN} trade uji</b> <span>— diuji di banyak kejadian, bukan beberapa saja</span></li>
+      <li><b>Profit factor uji > ${r.examPF}</b> <span>— tetap untung di data yang belum pernah dilihat</span></li>
+      <li><b>Drawdown uji ≤ ${pc(r.examDD)}</b> <span>— tetap aman saat pasar berbalik</span></li></ol></div>`;
+    $("rulesNote").textContent = "Drawdown, likuidasi dan trade untung terbesar mulai dicatat 14 Nov 2026; sebelum itu tidak ada datanya. Lulus Tahap 1 = jadi kandidat; lulus Tahap 2 = alumni dan usulan /lab (tetap ditinjau manusia).";
+    const MISS = { days: "lama di Tower", n: "trade", elite: "Elite", lo: "win rate teruji", pf: "profit factor", profit: "untung bersih", dd: "drawdown", liq: "likuidasi", lucky: "bukan hoki" };
+    $("closest").innerHTML = (T.closest || []).length ? `<table><tr><th>Agent</th><th>Skill</th><th class="v">Terpenuhi</th><th>Belum terpenuhi</th></tr>` + T.closest.map(x => `<tr><td>${esc(x.name)}</td><td>${skillSpan(x.skill)}</td><td class="v">${x.met} dari 9 syarat</td><td>${Object.entries(x.chk).filter(([, v]) => !v).map(([k]) => `<span class="miss">${MISS[k]}</span>`).join("")}</td></tr>`).join("") + "</table>" : '<p class="note">Belum ada data.</p>';
+    $("cand").innerHTML = C.length ? C.map(candCard).join("") : `<p class="note">${emptyMsg}</p>`;
+    const et = document.getElementById("campusEmptyTxt"); if (et) et.textContent = emptyMsg;
+    const by = {}; for (const c of C) { const m = by[c.filterKey] || (by[c.filterKey] = { cand: 0, grad: 0 }); m.cand++; if (c.graduated) m.grad++; }
+    $("modules").innerHTML = Object.entries(T.skills).sort((a, b) => b[1] - a[1]).map(([k, n]) => { const m = by[k] || { cand: 0, grad: 0 };
+      return `<div class="mod${m.grad ? " has-grad" : ""}"><div class="mt">📘 ${skillSpan(k, "Skill " + k)}</div>
+        <div class="mstat"><span>Di Scout Tower</span><b>${n} agent</b></div>
+        <div class="mstat"><span>Jadi kandidat</span><b>${m.cand}</b></div>
+        <div class="mstat"><span>Lulus Academy</span><b>${m.grad}</b></div></div>`; }).join("");
+  }
+  $("grads").innerHTML = d.graduates.length ? `<table><tr><th>Nama</th><th>Skill</th><th class="v">Win rate teruji</th><th class="v">PF uji</th><th>Tanggal lulus</th></tr>` +
+    d.graduates.map(g => `<tr><td>${esc(g.id)}</td><td>${skillSpan(g.filterKey || "", g.filterLabel)}</td><td class="v">${P(g.tp1Lo)}</td><td class="v">${g.test.pf?.toFixed(2) ?? "—"}</td><td>${esc(g.day)}</td></tr>`).join("") + "</table>" : '<p class="note">Belum ada alumni.</p>';
+  if (as.ok) {
+    const s = await as.json();
+    $("origin").innerHTML = `<table><tr><th>Asal</th><th class="v">Agent dinilai</th><th class="v">Jumlah trade</th><th class="v">Win rate</th><th class="v">Win rate teruji</th></tr>` +
+      s.byOrigin.map(o => `<tr><td><span class="chip ${o.origin}">${esc(o.origin)}</span></td><td class="v">${o.judged}</td><td class="v">${o.n}</td><td class="v">${P(o.wr)}</td><td class="v">${P(o.lo)}</td></tr>`).join("") + "</table>";
+  }
+  $("promo").innerHTML = d.promotions.length ? `<table><tr><th>Agent</th><th class="v">Trade live</th><th class="v">Win rate live</th><th class="v">Win rate teruji (live)</th><th>Status</th></tr>` +
+    d.promotions.map(p => `<tr><td>${esc(p.filterLabel)}</td><td class="v">${p.liveN}</td><td class="v">${P(p.liveWr)}</td><td class="v">${P(p.liveWilsonLo)}</td><td class="pass">${esc(p.status)}</td></tr>`).join("") + "</table>" : '<p class="note">Belum ada usulan.</p>';
+}
+function toggleTV() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.(); }
+document.addEventListener("fullscreenchange", () => { document.documentElement.classList.toggle("tv", !!document.fullscreenElement); $("btn-tv").classList.toggle("on", !!document.fullscreenElement); });
+$("btn-tv").onclick = toggleTV;
+document.addEventListener("fullscreenchange", () => { $("btn-tv").textContent = document.fullscreenElement ? "⛶ KELUAR" : "⛶ LAYAR PENUH"; });
+addEventListener("keydown", e => { if ((e.key === "f" || e.key === "F") && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) toggleTV(); });
+addEventListener("qf-lang", () => go());
+window.focusCandidateCard = id => { const el = document.getElementById("cc-" + id); if (!el) return; el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); };
+go(); setInterval(go, 60000);
+</script>
+<script type="module" src="/academy3d.js?v=marble1"></script>
+</body></html>

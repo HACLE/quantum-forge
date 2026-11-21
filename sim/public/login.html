@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png?v=2"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<title>Agent Arena · Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--em:#22C55E;--gold:#D4AF37;--bg:#050505;--card:#121417;--line:rgba(255,255,255,.08);--text:#E8EDF3;--dim:rgba(232,237,243,.55)}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(1200px 600px at 50% -10%,rgba(34,197,94,.10),transparent 60%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;padding:16px}
+  form{width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px}
+  .lg{display:block;width:76px;height:76px;margin:0 auto 14px;border-radius:18px;box-shadow:0 0 0 1px rgba(232,195,90,.35),0 0 26px rgba(16,185,129,.25)}
+  .brand{font-weight:800;letter-spacing:1.5px;color:var(--em);font-size:13px;text-align:center}
+  .sub{text-align:center;color:var(--dim);font-size:11px;margin:4px 0 22px}
+  input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#0a0b0d;color:#fff;font:inherit;text-align:center;margin-bottom:10px}
+  input:focus{outline:none;border-color:rgba(34,197,94,.5)}
+  button{width:100%;padding:14px;border:0;border-radius:12px;background:var(--em);color:#04120a;font-weight:800;letter-spacing:.6px;cursor:pointer}
+  .err{color:#EF4444;font-size:11px;text-align:center;min-height:16px;margin-top:10px}
+</style>
+</head>
+<body>
+<form method="POST" action="/login">
+  <img class="lg" src="/img/logo-256.png" alt="Quantum Forge">
+  <div class="brand">QUANTUM FORGE™</div>
+  <div class="sub">Agent Arena · Admin access</div>
+  <input type="password" name="password" placeholder="Admin password" autofocus autocomplete="current-password">
+  <button type="submit">ENTER ARENA</button>
+  <div class="err" id="err"></div>
+</form>
+<script>
+  const e = new URLSearchParams(location.search).get("e");
+  const nx = new URLSearchParams(location.search).get("next");
+  if (nx === "lab" || location.hostname.startsWith("lab.")) { document.querySelector("form").action = "/login?next=lab"; document.querySelector(".sub").textContent = "Signal Lab · Admin access"; }
+  if (e) document.getElementById("err").textContent = e === "locked" ? "Too many attempts. Try again in 15 minutes." : "Wrong password.";
+</script>
+</body>
+</html>

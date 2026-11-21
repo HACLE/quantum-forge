@@ -1,0 +1,80 @@
+// Real crypto headlines (RSS) -> simple keyword sentiment, per-coin mentions, market mood.
+// global crypto + finance headlines (free RSS, no keys). cat "crypto" feeds drive the market mood; "finance" is context.
+const FEEDS = [
+  { url: "https://cointelegraph.com/rss", src: "Cointelegraph", cat: "crypto" },
+  { url: "https://decrypt.co/feed", src: "Decrypt", cat: "crypto" },
+  { url: "https://www.theblock.co/rss.xml", src: "The Block", cat: "crypto" },
+  { url: "https://www.investing.com/rss/news_301.rss", src: "Investing.com", cat: "crypto" },
+  { url: "https://www.cnbc.com/id/10000664/device/rss/rss.html", src: "CNBC", cat: "finance" },
+  { url: "https://feeds.content.dowjones.io/public/rss/mw_topstories", src: "MarketWatch", cat: "finance" },
+  { url: "https://feeds.bbci.co.uk/news/business/rss.xml", src: "BBC Business", cat: "finance" },
+];
+const POS = ["surge", "soar", "rally", "jump", "gain", "record", "high", "bull", "approve", "approval", "adopt", "launch", "partnership", "inflow", "upgrade", "breakout", "rebound", "recover", "buy", "accumulate", "etf", "win", "boost", "growth", "rise", "rises", "up "];
+const NEG = ["crash", "plunge", "drop", "fall", "falls", "slump", "bear", "hack", "exploit", "lawsuit", "sue", "ban", "fraud", "outflow", "liquidat", "sell-off", "selloff", "dump", "risk", "warn", "probe", "fine", "closure", "close", "delist", "bubble", "fear", "loss", "down "];
+const NAMES = { bitcoin: "BTC", ether: "ETH", ethereum: "ETH", solana: "SOL", ripple: "XRP", xrp: "XRP", dogecoin: "DOGE", cardano: "ADA", avalanche: "AVAX", chainlink: "LINK", polkadot: "DOT", tron: "TRX", toncoin: "TON", litecoin: "LTC", shiba: "SHIB", pepe: "PEPE", sui: "SUI", aptos: "APT", arbitrum: "ARB", optimism: "OP", near: "NEAR", binance: "BNB", bnb: "BNB", hyperliquid: "HYPE", uniswap: "UNI", aave: "AAVE", polygon: "POL" };
+
+export const news = { items: [], coin: new Map(), mood: 0, updatedAt: 0, ok: false };
+
+function decode(s) {
+  return s.replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))
+    .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#039;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
+}
+export function sentiment(title) {
+  const t = " " + title.toLowerCase() + " ";
+  let s = 0;
+  for (const w of POS) if (t.includes(w)) s += 1;
+  for (const w of NEG) if (t.includes(w)) s -= 1;
+  return Math.max(-1, Math.min(1, s / 2));
+}
+function coinsIn(title) {
+  const out = new Set();
+  for (const m of title.matchAll(/\b([A-Z]{2,6})\b/g)) out.add(m[1]);
+  const low = title.toLowerCase();
+  for (const [n, sym] of Object.entries(NAMES)) if (low.includes(n)) out.add(sym);
+  return [...out];
+}
+
+async function fetchFeed(f) {
+  const url = f.url;
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 10000);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal, headers: { "user-agent": "Mozilla/5.0 QF-Arena", accept: "application/rss+xml,text/xml" } });
+    if (!r.ok) return [];
+    const xml = await r.text();
+    const items = [];
+    for (const m of xml.matchAll(/<item\b[\s\S]*?<\/item>/g)) {
+      const title = decode(decode((m[0].match(/<title>([\s\S]*?)<\/title>/) || [])[1] || ""));
+      const date = Date.parse((m[0].match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "") || Date.now();
+      if (title) items.push({ title, t: date, src: f.src, cat: f.cat });
+    }
+    return items;
+  } catch (_) { return []; } finally { clearTimeout(t); }
+}
+
+export async function refreshNews() {
+  const all = (await Promise.all(FEEDS.map(fetchFeed))).flat();
+  if (!all.length) { news.ok = false; return; }
+  all.sort((a, b) => b.t - a.t);
+  const seen = new Set();
+  news.items = all.filter(i => !seen.has(i.title) && seen.add(i.title)).slice(0, 70).map(i => ({ ...i, s: sentiment(i.title), coins: coinsIn(i.title) }));
+  const now = Date.now();
+  const coin = new Map();
+  let moodSum = 0, moodW = 0;
+  for (const it of news.items) {
+    if (it.cat !== "crypto") continue;
+    const age = (now - it.t) / 3600000;
+    const w = Math.exp(-age / 12);               // half-life ~8h
+    moodSum += it.s * w; moodW += w;
+    for (const c of it.coins) coin.set(c, (coin.get(c) || 0) + it.s * w);
+  }
+  for (const [k, v] of coin) coin.set(k, Math.max(-1, Math.min(1, v)));
+  news.coin = coin;
+  news.mood = moodW ? moodSum / moodW : 0;
+  news.updatedAt = now; news.ok = true;
+}
+
+export function startNews(everyMs = 10 * 60 * 1000) {
+  refreshNews();
+  return setInterval(refreshNews, everyMs);
+}
+export const coinNews = base => news.coin.has(base) ? news.coin.get(base) : null;

@@ -1,0 +1,11 @@
+{
+  "name": "quantum-forge-agent-arena",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Quantum Forge Agent Arena: 25 AI agents paper-trading Quantum Forge signals on live Bybit prices, with a 3D dashboard.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
